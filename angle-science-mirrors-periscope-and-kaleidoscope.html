@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Angle Science: Mirrors, Periscope and Kaleidoscope</title>
+<meta name="claude:search" content="An interactive Std 7 maths fair project page on Lines and Angles. A reflection lab with adjustable ray and mirror tilt proving angle of incidence equals angle of reflection, a protractor results table, a periscope ray tracer with two adjustable mirrors, and a two-mirror kaleidoscope showing the number of images equals 360 divided by the angle minus 1. Includes build guide, laser safety, presentation script and judge questions. Looks like an optics lab notebook with violet accents.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Nunito+Sans:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#EEEFF6;--card:#fff;--ink:#1D2033;--mute:#52566F;--line:#CFD2E4;--soft:#F5F6FB;--vio:#6A3FB5;--ray:#D6342A;--teal:#12808C;--steel:#8FA3B8;--grn:#2C7A4B;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Nunito Sans",system-ui,sans-serif;background-image:repeating-linear-gradient(135deg,transparent 0 18px,var(--line) 18px 19px);background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+main{max-width:1020px;margin:0 auto;padding:20px 16px 60px}
+h1,h2,h3{font-family:Sora,system-ui,sans-serif;line-height:1.2;margin:0 0 .5em}
+h1{font-size:clamp(28px,5vw,46px);max-width:17em}
+h2{font-size:clamp(22px,3.4vw,30px)}
+h3{font-size:18px}
+p{margin:.4em 0 .8em;max-width:68ch}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin-top:22px}
+.lead{color:var(--mute);font-size:19px;max-width:60ch}
+.tag{font-size:14px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.chip{border:1px solid var(--line);background:var(--soft);padding:3px 12px;border-radius:20px;font-size:14px;font-weight:600}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:760px){.grid2,.grid3{grid-template-columns:1fr}}
+.box{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:14px}
+.stage{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:10px}
+.warn{background:#FFF6DD;border:2px solid #C98A1B;border-radius:10px;padding:12px 16px;margin-top:14px;font-weight:600}
+svg{width:100%;height:auto;display:block}
+svg text{fill:var(--ink);font:600 12px "Nunito Sans",sans-serif}
+input[type=range]{width:100%}
+input[type=number],select{font:inherit;padding:7px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);width:96px}
+select{width:auto}
+input:focus-visible,select:focus-visible{outline:3px solid var(--vio);outline-offset:2px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border:1px solid var(--line);padding:5px 8px;text-align:left}
+th{background:var(--soft)}
+.wrap{overflow-x:auto}
+.res{background:var(--soft);border-left:4px solid var(--vio);padding:10px 14px;border-radius:0 8px 8px 0;margin-top:10px;font-weight:600}
+.big{font:700 24px Sora,sans-serif}
+.ok{color:var(--grn)}.bad{color:var(--ray)}
+ol,ul{padding-left:1.2em;margin:.3em 0}li{margin:.35em 0}
+.q{border-left:4px solid var(--vio);padding:4px 12px;margin:10px 0;background:var(--soft);border-radius:0 8px 8px 0}
+.q b{display:block}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="tag">Std 7 · Chapter 5: Lines and Angles</p>
+<h1>Angle Science: Mirrors, Periscope and Kaleidoscope</h1>
+<p class="lead">Light bounces off a mirror at an exact angle. Use that one rule and you can see around corners with a periscope and make a hundred patterns with two mirrors.</p>
+<div class="chips"><span class="chip">Law of reflection</span><span class="chip">Complementary angles</span><span class="chip">Measured with a protractor</span><span class="chip">Images = 360° ÷ angle − 1</span></div>
+</header>
+<section id="look"><h2>How your finished table will look</h2><p>A clear drawing of a complete table setup. Your models will look a little different, but should show the same five things. Not to scale.</p><div class="stage" style="background:#fff"><svg id="lk" viewBox="0 0 640 375" role="img" aria-label="Drawing of the finished Angle Science table with reflection board, hinged mirrors, periscope, kaleidoscope and display board"><style>#lk text{font:700 13px "Nunito Sans",sans-serif;fill:#1B2430}</style><rect x="0" y="0" width="640" height="375" fill="#F4F5FA" rx="0"/><rect x="20" y="10" width="200" height="130" fill="#fff" stroke="#6A3FB5" stroke-width="2" rx="4"/><text x="120" y="40" text-anchor="middle">PERISCOPE</text><text x="120" y="62" text-anchor="middle">45° mirrors</text><rect x="220" y="10" width="200" height="130" fill="#fff" stroke="#6A3FB5" stroke-width="2" rx="4"/><text x="320" y="40" text-anchor="middle">TWO MIRRORS</text><text x="320" y="62" text-anchor="middle">360° ÷ θ − 1</text><rect x="420" y="10" width="200" height="130" fill="#fff" stroke="#6A3FB5" stroke-width="2" rx="4"/><text x="520" y="40" text-anchor="middle">KALEIDOSCOPE</text><text x="520" y="62" text-anchor="middle">60° mirrors</text><text x="320" y="92" text-anchor="middle">90° → 3 images</text><text x="320" y="112" text-anchor="middle">60° → 5 images</text><text x="120" y="92" text-anchor="middle">two parallel mirrors</text><text x="120" y="112" text-anchor="middle">ray leaves parallel</text><text x="520" y="92" text-anchor="middle">3 mirror strips</text><text x="520" y="112" text-anchor="middle">form a 60° triangle</text><rect x="0" y="262" width="640" height="113" fill="#2F5FA8" rx="0"/><rect x="15" y="170" width="235" height="92" fill="#F6EBCB" stroke="#8E6B2F" stroke-width="2" rx="4"/><path d="M32 258 A100 100 0 0 1 232 258" fill="#fff" fill-opacity=".6" stroke="#1B2430" stroke-width="2"/><line x1="232.0" y1="258.0" x2="220.0" y2="258.0" stroke="#1B2430" stroke-width="1.5" stroke-linecap="round"/><line x1="228.59258262890683" y1="232.11809548974793" x2="217.001472713438" y2="235.22392403097817" stroke="#1B2430" stroke-width="1.5" stroke-linecap="round"/><line x1="218.60254037844388" y1="208.0" x2="208.2102355330306" y2="214.0" stroke="#1B2430" stroke-width="1.5" stroke-linecap="round"/><line x1="202.71067811865476" y1="187.28932188134524" x2="194.22539674441617" y2="195.77460325558383" stroke="#1B2430" stroke-width="1.5" stroke-linecap="round"/><line x1="182.0" y1="171.39745962155615" x2="176.0" y2="181.78976446696942" stroke="#1B2430" stroke-width="1.5" stroke-linecap="round"/><line x1="157.88190451025207" y1="161.40741737109317" x2="154.77607596902183" y2="172.998527286562" stroke="#1B2430" stroke-width="1.5" stroke-linecap="round"/><line x1="132.0" y1="158.0" x2="132.0" y2="170.0" stroke="#1B2430" stroke-width="1.5" stroke-linecap="round"/><line x1="106.11809548974792" y1="161.40741737109317" x2="109.22392403097817" y2="172.998527286562" stroke="#1B2430" stroke-width="1.5" stroke-linecap="round"/><line x1="82.00000000000003" y1="171.39745962155612" x2="88.00000000000003" y2="181.7897644669694" stroke="#1B2430" stroke-width="1.5" stroke-linecap="round"/><line x1="61.28932188134526" y1="187.28932188134524" x2="69.77460325558383" y2="195.77460325558383" stroke="#1B2430" stroke-width="1.5" stroke-linecap="round"/><line x1="45.39745962155612" y1="208.0" x2="55.78976446696939" y2="214.0" stroke="#1B2430" stroke-width="1.5" stroke-linecap="round"/><line x1="35.407417371093175" y1="232.1180954897479" x2="46.998527286561995" y2="235.22392403097814" stroke="#1B2430" stroke-width="1.5" stroke-linecap="round"/><line x1="32.0" y1="258.0" x2="44.0" y2="258.0" stroke="#1B2430" stroke-width="1.5" stroke-linecap="round"/><line x1="132" y1="258" x2="132" y2="175" stroke="#1B2430" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="5 4"/><rect x="104" y="255" width="56" height="6" fill="#8FA3B8" stroke="#1B2430" stroke-width="2" rx="0"/><line x1="68" y1="194" x2="132" y2="258" stroke="#D6342A" stroke-width="3" stroke-linecap="round"/><line x1="132" y1="258" x2="196" y2="194" stroke="#D6342A" stroke-width="3" stroke-linecap="round"/><g transform="rotate(-45 64 190)"><rect x="48" y="184" width="22" height="12" fill="#C4442F" stroke="#1B2430" stroke-width="2" rx="2"/></g><text x="70" y="162" text-anchor="middle">i = 45°</text><text x="194" y="162" text-anchor="middle">r = 45°</text><text x="132" y="151" text-anchor="middle" style="font-size:11px">normal</text><ellipse cx="322" cy="262" rx="92" ry="22" fill="#fff" stroke="#1B2430" stroke-width="2"/><polygon points="290,205 322,220 322,268 290,253" fill="#CFE6F5" stroke="#1B2430" stroke-width="2"/><polygon points="322,220 368,205 368,253 322,268" fill="#E2F0FA" stroke="#1B2430" stroke-width="2"/><circle cx="322" cy="250" r="6" fill="#6A3FB5"/><circle cx="300" cy="246" r="6" fill="#12808C"/><circle cx="350" cy="244" r="6" fill="#12808C"/><circle cx="322" cy="232" r="6" fill="#12808C"/><text x="322" y="196" text-anchor="middle" style="font-size:11px">object + images</text><rect x="456" y="180" width="30" height="90" fill="#D3AB55" stroke="#7A5A12" stroke-width="2" rx="3"/><rect x="450" y="188" width="8" height="16" fill="#1B2430" rx="0"/><rect x="484" y="244" width="8" height="16" fill="#1B2430" rx="0"/><line x1="458" y1="184" x2="482" y2="208" stroke="#8FA3B8" stroke-width="4" stroke-linecap="round"/><line x1="458" y1="264" x2="482" y2="240" stroke="#8FA3B8" stroke-width="4" stroke-linecap="round"/><polyline points="425,196 471,196 471,252 515,252" fill="none" stroke="#D6342A" stroke-width="3"/><polygon points="540,268 560,246 580,268" fill="#D3AB55" stroke="#7A5A12" stroke-width="2"/><rect x="515" y="218" width="105" height="34" fill="#F2A7C3" stroke="#1B2430" stroke-width="2" rx="17"/><line x1="535" y1="220" x2="545" y2="250" stroke="#6A3FB5" stroke-width="4" stroke-linecap="round"/><line x1="550" y1="220" x2="560" y2="250" stroke="#6A3FB5" stroke-width="4" stroke-linecap="round"/><line x1="565" y1="220" x2="575" y2="250" stroke="#6A3FB5" stroke-width="4" stroke-linecap="round"/><line x1="580" y1="220" x2="590" y2="250" stroke="#6A3FB5" stroke-width="4" stroke-linecap="round"/><line x1="595" y1="220" x2="605" y2="250" stroke="#6A3FB5" stroke-width="4" stroke-linecap="round"/><line x1="610" y1="220" x2="620" y2="250" stroke="#6A3FB5" stroke-width="4" stroke-linecap="round"/><circle cx="520" cy="235" r="17" fill="#F2F2F2" stroke="#1B2430" stroke-width="2"/><polygon points="520,224 530,241 510,241" fill="#8FA3B8" stroke="#1B2430" stroke-width="2"/><rect x="17.0" y="285" width="230" height="24" fill="#fff" stroke="#1B2430" stroke-width="2" rx="3"/><text x="132" y="302" text-anchor="middle" style="font-size:11px">Reflection board (laser + protractor)</text><rect x="207.0" y="285" width="230" height="24" fill="#fff" stroke="#1B2430" stroke-width="2" rx="3"/><text x="322" y="302" text-anchor="middle" style="font-size:11px">Two hinged mirrors (angle template)</text><rect x="425.0" y="285" width="90" height="24" fill="#fff" stroke="#1B2430" stroke-width="2" rx="3"/><text x="470" y="302" text-anchor="middle" style="font-size:11px">Periscope</text><rect x="520.0" y="285" width="100" height="24" fill="#fff" stroke="#1B2430" stroke-width="2" rx="3"/><text x="570" y="302" text-anchor="middle" style="font-size:11px">Kaleidoscope</text><rect x="190" y="325" width="260" height="30" fill="#fff" stroke="#1B2430" stroke-width="2" rx="4"/><text x="320" y="345" text-anchor="middle">Images = 360° ÷ 90° − 1 = 3</text></svg></div><ol><li>Reflection board: a protractor drawn on card, a small mirror and a low-power laser on a stand. The beam shows angle of incidence = angle of reflection (45° here).</li><li>Two-mirror stand: two hinged mirrors on an angle template with a few objects in front. At 90° you see 3 images.</li><li>Working periscope: a cardboard tube with two mirrors fixed at 45°.</li><li>Kaleidoscope: a tube with three mirror strips at 60°, wrapped in decorated paper and set on a stand.</li><li>Display board and name cards with the formulas 360° ÷ θ − 1, i = r and the worked examples.</li></ol></section>
+
+<section id="lab">
+<h2>1. Reflection lab: angle of incidence = angle of reflection</h2>
+<p>Move the sliders. The dashed line is the <b>normal</b>, which stands at 90° to the mirror. Both angles are measured from the normal, not from the mirror.</p>
+<div class="grid2">
+ <div class="stage"><svg id="ls" viewBox="0 0 520 300" role="img" aria-label="Ray reflecting from a mirror"></svg></div>
+ <div>
+  <label>Ray comes in from <b id="av">35</b>° left of vertical<input type="range" id="al" min="-70" max="70" value="35"></label>
+  <label>Mirror turned by <b id="tv">0</b>°<input type="range" id="tl" min="-30" max="30" value="0"></label>
+  <div class="res" id="lr"></div>
+ </div>
+</div>
+<h3 style="margin-top:18px">Your protractor results</h3>
+<p>Set the laser or torch beam at each angle of incidence i on your real mirror, then measure the reflected angle r and type it in.</p>
+<div class="grid2"><div class="wrap"><table id="mt"></table></div><div class="res" id="mr" style="align-self:start">Enter your measured r values.</div></div>
+</section>
+
+<section id="per">
+<h2>2. Periscope: two mirrors at 45°</h2>
+<p>A ray enters at the top left, hits the upper mirror, travels down, hits the lower mirror and leaves to the right. Both mirrors start at 45°. Tilt either one and watch the ray miss or leave at a slant.</p>
+<div class="grid2">
+ <div class="stage"><svg id="ps" viewBox="0 0 420 300" role="img" aria-label="Periscope ray path"></svg></div>
+ <div>
+  <label>Upper mirror: 45° plus <b id="d1v">0</b>°<input type="range" id="d1" min="-20" max="20" value="0"></label>
+  <label>Lower mirror: 45° plus <b id="d2v">0</b>°<input type="range" id="d2" min="-20" max="20" value="0"></label>
+  <div class="res" id="pr"></div>
+  <p class="tag">Each mirror turns the ray by twice its own tilt. With both mirrors parallel, the two turns cancel, so the ray leaves parallel to the way it came in.</p>
+ </div>
+</div>
+</section>
+
+<section id="kal">
+<h2>3. Kaleidoscope: how many images do two mirrors make?</h2>
+<p>Choose the angle between the two mirrors. The violet dot is the object, and the teal dots are its images.</p>
+<div class="grid2">
+ <div class="stage"><svg id="ks" viewBox="0 0 300 300" role="img" aria-label="Images formed by two mirrors"></svg></div>
+ <div>
+  <label>Angle between mirrors <select id="ka"><option>180</option><option>90</option><option selected>60</option><option>45</option><option>36</option><option>30</option><option>20</option></select> °</label>
+  <div class="res" id="kr"></div>
+  <p class="tag">The rule n = 360° ÷ angle − 1 works exactly when 360° ÷ angle is even. For an odd value (such as 120° or 72°) the count depends on where the object is placed, so we use even cases.</p>
+ </div>
+</div>
+<h3 style="margin-top:16px">Count the real images</h3>
+<p>Hinge two mirrors with tape, set the angle with a protractor, put a coin between them and count. Type your count.</p>
+<div class="wrap"><table id="kt"></table></div>
+</section>
+
+<section id="why">
+<h2>4. The angle facts behind it</h2>
+<div class="grid3">
+<div class="box"><h3>Complementary angles</h3><p>The ray makes angle i with the normal, so it makes 90° − i with the mirror surface. The two add to 90°.</p></div>
+<div class="box"><h3>Turning by 2i</h3><p>The angle between the incoming and outgoing rays is i + r = 2i. When the mirror turns by θ, the reflected ray turns by 2θ.</p></div>
+<div class="box"><h3>Two mirrors</h3><p>A ray reflected once from each of two mirrors at angle θ is turned by 360° − 2θ. At 90° that is 180°, so the ray comes straight back.</p></div>
+</div>
+<h3 style="margin-top:16px">Real life</h3>
+<p>Submarine periscopes, car side mirrors, dentists' mirrors, road reflectors (corner reflectors), kaleidoscope toys and the symmetry patterns used in rangoli and textile design.</p>
+</section>
+
+<section id="build">
+<h2>5. How to build the real models</h2>
+<div class="warn">Laser safety: use only a low-power pointer (under 1 mW), never point it at anyone's eyes, and keep the beam from bouncing toward people. An adult must supervise. A torch behind a card with a thin slit is a safe alternative.</div>
+<div class="grid2" style="margin-top:14px">
+<div>
+<h3>Periscope</h3>
+<ul><li>A tall cardboard or milk-carton tube, about 6 cm wide and 30 cm tall</li><li>Two small plane mirrors about 5 cm × 5 cm</li><li>Protractor, ruler, craft knife (adult), tape</li></ul>
+<ol><li>Cut a window on the front near the top and one on the back near the bottom, facing opposite ways.</li><li>With the protractor, draw a 45° line inside the tube behind each window.</li><li>Fix the mirrors on those lines, shiny sides facing each other.</li><li>Look into the lower window to see what is above the top window.</li></ol>
+<h3>Kaleidoscope</h3>
+<ul><li>Three mirror strips, each 15 cm × 3 cm</li><li>A paper tube, tracing paper, clear plastic, coloured beads or paper bits</li></ul>
+<ol><li>Tape the three strips, mirror side in, into a triangular prism. Check each angle is 60° with a protractor.</li><li>Slide the prism into the tube.</li><li>Close the far end with tracing paper and a small chamber of beads. Close the eye end with a card that has a peephole.</li></ol>
+</div>
+<div>
+<h3>Law of reflection experiment</h3>
+<ol><li>Fix a mirror upright on paper and draw the line along its face.</li><li>Draw a normal at 90° with the protractor.</li><li>Draw lines from the mirror at 20°, 30°, 40°, 50°, 60° and 70° to the normal.</li><li>Shine the beam along each line and mark where the reflection goes.</li><li>Measure r for each and enter it in the table above.</li></ol>
+<h3>Two-mirror experiment</h3>
+<ol><li>Hinge two mirrors with tape.</li><li>Open them to 180°, 90°, 60°, 45°, 36°, 30° and 20° using the protractor.</li><li>Place a coin in front and count the images each time.</li><li>Record your counts in the table above and compare with 360 ÷ angle − 1.</li></ol>
+</div>
+</div>
+</section>
+
+<section id="say">
+<h2>6. What to explain to the judges (2 minutes)</h2>
+<ol>
+<li><b>Question.</b> Is there an exact rule for how light bounces off a mirror?</li>
+<li><b>Experiment.</b> Show the laser, the protractor and the readings. The measured r matches i within a few degrees.</li>
+<li><b>Angle facts.</b> The normal is at 90° to the mirror, and the ray makes 90° − i with the surface.</li>
+<li><b>Periscope.</b> Two parallel mirrors at 45° turn the ray down and then back, so the exit ray is parallel to the entry ray.</li>
+<li><b>Kaleidoscope.</b> Reduce the mirror angle and show the number of images rise, matching 360 ÷ angle − 1.</li>
+<li><b>Real life.</b> Submarines, vehicles, dentists and design patterns.</li>
+</ol>
+<h3>Likely questions</h3>
+<div class="q"><b>Why measure from the normal?</b>The normal is a fixed reference at 90° to the surface, so it works for flat or curved mirrors alike.</div>
+<div class="q"><b>Why 45° for a periscope?</b>A 45° mirror turns the ray through 90°. Two of them turn it down and then forward again.</div>
+<div class="q"><b>Why do your measured angles differ by a degree or two?</b>The beam has width and reading a protractor has some error. We repeated each reading and averaged.</div>
+<div class="q"><b>What happens with parallel mirrors?</b>The images keep reflecting, so in theory there are infinitely many. Real mirrors fade after many bounces.</div>
+<div class="q"><b>What happens if 360 ÷ angle is odd?</b>The count depends on where the object sits between the mirrors, so we tested even cases.</div>
+<h3>Display board checklist</h3>
+<ul><li>Question, hypothesis and labelled ray diagram</li><li>Results table of i and r with the average error</li><li>Working periscope and kaleidoscope</li><li>Table of angle against images, with your counts beside the formula</li><li>Safety note for the laser</li><li>Conclusion in one sentence</li></ul>
+</section>
+</main>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},R=Math.PI/180;
+function f1(n){return(Math.round(n*10)/10).toString()}
+function arc(O,v1,v2,r,lab,col){
+ var cr=v1[0]*v2[1]-v1[1]*v2[0],a=[O[0]+v1[0]*r,O[1]-v1[1]*r],b=[O[0]+v2[0]*r,O[1]-v2[1]*r],m=[v1[0]+v2[0],v1[1]+v2[1]],l=Math.hypot(m[0],m[1])||1;
+ return'<path d="M'+a[0]+' '+a[1]+' A'+r+' '+r+' 0 0 '+(cr>0?0:1)+' '+b[0]+' '+b[1]+'" fill="none" stroke="'+col+'" stroke-width="3"/><text x="'+(O[0]+m[0]/l*(r+18)-8)+'" y="'+(O[1]-m[1]/l*(r+18)+4)+'" style="fill:'+col+'">'+lab+'</text>'}
+function lab(){
+ var al=+$("al").value,tl=+$("tl").value;$("av").textContent=al;$("tv").textContent=tl;
+ var s=[-Math.sin(al*R),Math.cos(al*R)],n=[-Math.sin(tl*R),Math.cos(tl*R)],d=s[0]*n[0]+s[1]*n[1],O=[260,200],L=170,m=[Math.cos(tl*R),Math.sin(tl*R)];
+ var P=function(v,k){return(O[0]+v[0]*k)+","+(O[1]-v[1]*k)};
+ if(d<0.05){$("ls").innerHTML='<text x="20" y="40">The ray hits the back of the mirror. Change a slider.</text>';$("lr").textContent="Ray does not reach the shiny side.";return}
+ var i=Math.acos(d)/R,rd=[2*d*n[0]-s[0],2*d*n[1]-s[1]],tilt=Math.abs(tl);
+ var g='<polygon points="'+P(m,140)+' '+P(m,-140)+' '+P([m[0]+n[1]*0+(-n[0])*0.0,m[1]],-140)+'" fill="none"/>';
+ g='<line x1="'+(O[0]+m[0]*140)+'" y1="'+(O[1]-m[1]*140)+'" x2="'+(O[0]-m[0]*140)+'" y2="'+(O[1]+m[1]*140)+'" stroke="var(--steel)" stroke-width="9" stroke-linecap="round"/>';
+ g+='<line x1="'+O[0]+'" y1="'+O[1]+'" x2="'+(O[0]+n[0]*150)+'" y2="'+(O[1]-n[1]*150)+'" stroke="var(--mute)" stroke-dasharray="6 5"/><text x="'+(O[0]+n[0]*150-10)+'" y="'+(O[1]-n[1]*150-6)+'">normal</text>';
+ g+='<line x1="'+(O[0]+s[0]*L)+'" y1="'+(O[1]-s[1]*L)+'" x2="'+O[0]+'" y2="'+O[1]+'" stroke="var(--ray)" stroke-width="3"/><line x1="'+O[0]+'" y1="'+O[1]+'" x2="'+(O[0]+rd[0]*L)+'" y2="'+(O[1]-rd[1]*L)+'" stroke="var(--ray)" stroke-width="3" stroke-dasharray="1 0"/>';
+ g+='<circle cx="'+O[0]+'" cy="'+O[1]+'" r="4" fill="var(--ink)"/><text x="'+(O[0]+s[0]*L-30)+'" y="'+(O[1]-s[1]*L-6)+'">incoming</text><text x="'+(O[0]+rd[0]*L-8)+'" y="'+(O[1]-rd[1]*L-6)+'">reflected</text>';
+ g+=arc(O,n,s,55,"i","var(--vio)")+arc(O,n,rd,75,"r","var(--teal)");
+ $("ls").innerHTML=g;
+ $("lr").innerHTML="Angle of incidence i = "+f1(i)+"°<br>Angle of reflection r = "+f1(i)+"°<br>Angle between ray and mirror = 90° − "+f1(i)+"° = "+f1(90-i)+"°<br>Angle between incoming and reflected ray = i + r = "+f1(2*i)+"°"+(tilt?"<br>Mirror turned "+tilt+"° so the reflected ray turned "+(2*tilt)+"°":"")}
+$("al").oninput=lab;$("tl").oninput=lab;
+var mt='<tr><th>Set i (°)</th><th>Your measured r (°)</th><th>Difference</th></tr>',IV=[20,30,40,50,60,70],k;
+IV.forEach(function(v,i){mt+='<tr><td>'+v+'</td><td><input type="number" id="m'+i+'" min="0" max="90"></td><td id="e'+i+'">–</td></tr>'});$("mt").innerHTML=mt;
+function meas(){var t=0,c=0;IV.forEach(function(v,i){var x=parseFloat($("m"+i).value);if(!isNaN(x)){var e=Math.abs(x-v);t+=e;c++;$("e"+i).textContent=f1(e)+"°"}else $("e"+i).textContent="–"});
+ $("mr").innerHTML=c?"Average difference between i and r: "+f1(t/c)+"° over "+c+" readings<br>"+(t/c<=3?'<span class="ok">The law of reflection holds within normal measuring error.</span>':'<span class="bad">Large error. Re-check the normal, the mirror line and the protractor reading.</span>'):"Enter your measured r values."}
+IV.forEach(function(v,i){$("m"+i).oninput=meas});
+function per(){
+ var d1=+$("d1").value,d2=+$("d2").value;$("d1v").textContent=d1;$("d2v").textContent=d2;
+ var t1=-45+d1,t2=-45+d2,M1=[130,250],M2=[130,50],S=function(p){return p[0]+","+(300-p[1])};
+ var a1=2*t1,a2,s='<rect x="100" y="20" width="60" height="260" fill="#fff" stroke="var(--ink)" stroke-width="3"/><rect x="97" y="35" width="8" height="30" fill="#fff"/><rect x="155" y="235" width="8" height="30" fill="#fff"/>';
+ var mir=function(M,t){return'<line x1="'+(M[0]-30*Math.cos(t*R))+'" y1="'+(300-(M[1]-30*Math.sin(t*R)))+'" x2="'+(M[0]+30*Math.cos(t*R))+'" y2="'+(300-(M[1]+30*Math.sin(t*R)))+'" stroke="var(--steel)" stroke-width="7" stroke-linecap="round"/>'};
+ s+=mir(M1,t1)+mir(M2,t2);
+ s+='<polyline fill="none" stroke="var(--ray)" stroke-width="3" points="10,50 '+S(M1)+'"/>';
+ var c=Math.cos(a1*R),sn=Math.sin(a1*R),msg="";
+ if(sn>-0.02){s+='<line x1="130" y1="50" x2="'+(130+c*70)+'" y2="'+(50-sn*70)+'" stroke="var(--ray)" stroke-width="3"/>';msg='<span class="bad">The ray never reaches the lower mirror.</span>'}
+ else{var tY=-200/sn,tW=c>0?30/c:c<0?-30/c:1e9,t=Math.min(tY,tW),E=[130+c*t,250+sn*t];
+  s+='<line x1="130" y1="50" x2="'+E[0]+'" y2="'+(300-E[1])+'" stroke="var(--ray)" stroke-width="3"/>';
+  if(tY>tW){msg='<span class="bad">The ray hits the tube wall and never reaches the lower mirror.</span>'}
+  else{a2=2*t2-a1;a2=((a2%360)+540)%360-180;var ex=Math.cos(a2*R),ey=Math.sin(a2*R);
+   s+='<line x1="'+E[0]+'" y1="'+(300-E[1])+'" x2="'+(E[0]+ex*190)+'" y2="'+(300-E[1]-ey*190)+'" stroke="var(--ray)" stroke-width="3"/>';
+   msg=Math.abs(a2)<1?'<span class="ok">The ray leaves parallel to the way it came in. The viewer sees the object straight on.</span>':'The ray leaves at '+f1(a2)+'° to the horizontal, so the viewer would not see the object straight on.'}}
+ s+='<text x="8" y="30">Object</text><ellipse cx="370" cy="250" rx="22" ry="12" fill="#fff" stroke="var(--ink)" stroke-width="2"/><circle cx="370" cy="250" r="6" fill="var(--ink)"/><text x="350" y="280">Eye</text>';
+ $("ps").innerHTML=s;
+ $("pr").innerHTML="Upper mirror at "+(45-d1)+"° to the horizontal, lower mirror at "+(45-d2)+"°<br>Ray direction after the upper mirror: "+f1(a1)+"° (−90° is straight down)<br>"+msg}
+$("d1").oninput=per;$("d2").oninput=per;
+function kal(){
+ var th=+$("ka").value,n=360/th,cx=150,cy=150,Rr=125,p0=th*.35,i,s='',pt=function(a,r){return[cx+Math.cos(a*R)*r,cy-Math.sin(a*R)*r]};
+ var a=pt(0,Rr),b=pt(th,Rr);
+ if(th<180)s+='<path d="M'+cx+' '+cy+' L'+a[0]+' '+a[1]+' A'+Rr+' '+Rr+' 0 0 0 '+b[0]+' '+b[1]+' Z" fill="var(--vio)" opacity=".12"/>';
+ for(i=0;i<n;i++){var q=pt(i*th,Rr);s+='<line x1="'+cx+'" y1="'+cy+'" x2="'+q[0]+'" y2="'+q[1]+'" stroke="var(--steel)" stroke-dasharray="3 5"/>'}
+ s+='<line x1="'+cx+'" y1="'+cy+'" x2="'+a[0]+'" y2="'+a[1]+'" stroke="var(--steel)" stroke-width="7" stroke-linecap="round"/><line x1="'+cx+'" y1="'+cy+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="var(--steel)" stroke-width="7" stroke-linecap="round"/>';
+ var an=[],j;for(j=0;j<n/2;j++){an.push(p0+2*j*th);an.push(-p0+2*j*th)}
+ an.forEach(function(g,idx){var q=pt(g,80);s+=idx==0?'<circle cx="'+q[0]+'" cy="'+q[1]+'" r="9" fill="var(--vio)"/><text x="'+(q[0]-4)+'" y="'+(q[1]+4)+'" style="fill:#fff">O</text>':'<circle cx="'+q[0]+'" cy="'+q[1]+'" r="8" fill="var(--teal)" opacity=".8"/>'});
+ $("ks").innerHTML=s;
+ $("kr").innerHTML="360° ÷ "+th+"° = "+n+"<br>Images = "+n+" − 1 = <span class=\"big\">"+(n-1)+"</span><br>Count the teal dots to check."}
+$("ka").onchange=kal;
+var TH=[180,90,60,45,36,30,20],kt='<tr><th>Angle (°)</th><th>360 ÷ angle</th><th>Images by formula</th><th>Images you counted</th><th>Check</th></tr>';
+TH.forEach(function(v,i){kt+='<tr><td>'+v+'</td><td>'+360/v+'</td><td>'+(360/v-1)+'</td><td><input type="number" min="0" id="c'+i+'"></td><td id="k'+i+'">–</td></tr>'});
+kt+='<tr><td>0 (parallel)</td><td>∞</td><td>infinite in theory</td><td colspan="2">Try it: you will see a long tunnel of images.</td></tr>';
+$("kt").innerHTML=kt;
+TH.forEach(function(v,i){$("c"+i).oninput=function(){var x=parseInt($("c"+i).value,10);$("k"+i).innerHTML=isNaN(x)?"–":x==360/v-1?'<span class="ok">✓ matches</span>':'<span class="bad">recount</span>'}});
+lab();meas();per();kal();
+})();
+</script>
+</body>
+</html>

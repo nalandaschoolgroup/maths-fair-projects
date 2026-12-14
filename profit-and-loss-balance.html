@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Profit and Loss Balance</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{color-scheme:light;--bg:#F3EEE4;--ink:#1D232E;--line:#D8CDBA;--red:#B7231C;--grn:#1E6B35;--wood:#8A5320}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,sans-serif}
+main{max-width:980px;margin:0 auto;padding:20px 16px 60px}
+h1,h2,h3{line-height:1.2;margin:0 0 .5em;font-family:"Arial Narrow",Arial,sans-serif}
+h1{font-size:clamp(30px,6vw,52px);text-align:center;border-bottom:4px solid var(--red)}
+h2{font-size:28px}
+header p{text-align:center}
+section{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px;margin-top:20px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:720px){.grid{grid-template-columns:1fr}}
+.wrap{overflow-x:auto}
+svg{width:100%;height:auto;display:block}
+svg text{font:700 13px system-ui,sans-serif;fill:var(--ink);text-anchor:middle}
+button{font:700 16px system-ui,sans-serif;min-height:44px;padding:6px 14px;border:2px solid var(--ink);border-radius:8px;background:#fff;color:var(--ink);cursor:pointer;margin:0 6px 8px 0}
+.res{border-left:5px solid var(--wood);background:#FBF7EF;padding:10px 14px;font-weight:600}
+.p{color:var(--grn)}.l{color:var(--red)}
+table{border-collapse:collapse;width:100%}th,td{border:1px solid var(--line);padding:6px 9px;text-align:left}
+details{margin:8px 0;border:1px solid var(--line);border-radius:8px;padding:8px 12px}summary{cursor:pointer;font-weight:700}
+</style>
+</head>
+<body>
+<main>
+<header>
+<h1>PROFIT AND LOSS BALANCE</h1>
+<p>Chapter: Comparing Quantities, Class VII<br><b>1 washer = ₹50.</b> Left pan is Cost Price (C.P.). Right pan is Selling Price (S.P.).</p>
+</header>
+
+<section>
+<h2>Try it on the balance</h2>
+<div class="grid">
+<div><b>C.P. pan</b><br><button type="button" data-p="c" data-v="1">+ washer</button><button type="button" data-p="c" data-v="-1">− washer</button></div>
+<div><b>S.P. pan</b><br><button type="button" data-p="s" data-v="1">+ washer</button><button type="button" data-p="s" data-v="-1">− washer</button></div>
+</div>
+<div class="wrap"><svg id="live" viewBox="0 0 600 370" style="min-width:320px" role="img" aria-label="Working profit and loss balance"></svg></div>
+<div class="res" id="out" aria-live="polite"></div>
+<p><button type="button" data-e="12,9">Example 1: loss</button><button type="button" data-e="8,10">Example 2: profit</button><button type="button" data-e="10,10">Example 3: neither</button></p>
+</section>
+
+<section>
+<h2>How your table will look</h2>
+<div class="wrap"><svg id="look" viewBox="0 0 800 640" style="min-width:600px" role="img" aria-label="Display board behind the wooden balance, with washer tray and cards on the table"></svg></div>
+</section>
+
+<section>
+<h2>Display board (three panels)</h2>
+<div class="grid">
+<div><h3>Left panel: C.P. and S.P.</h3><p><b>Cost Price:</b> the money paid to buy an item.<br><b>Selling Price:</b> the money received on selling it.<br>Example: C.P. ₹600, S.P. ₹450. Paste play money beside each.</p>
+<h3>Right panel: real life</h3><ul><li>Shopkeeper transactions</li><li>Business maths</li><li>Profit and loss percentage</li><li>Discounts</li></ul></div>
+<div><h3>Centre panel: how it works</h3>
+<p class="p"><b>S.P. &gt; C.P.: Profit = S.P. − C.P.</b><br>Right side goes down.</p>
+<p class="l"><b>C.P. &gt; S.P.: Loss = C.P. − S.P.</b><br>Left side goes down.</p>
+<p><b>S.P. = C.P.: no profit, no loss</b><br>The beam is level.</p>
+<p><b>Profit % = (Profit ÷ C.P.) × 100<br>Loss % = (Loss ÷ C.P.) × 100</b></p></div>
+</div>
+</section>
+
+<section>
+<h2>How to build the model</h2>
+<h3>Materials and suggested sizes</h3>
+<table>
+<tr><th>Part</th><th>Size or number</th></tr>
+<tr><td>Base board (wood or thick cardboard layers)</td><td>60 × 25 cm</td></tr>
+<tr><td>Upright post</td><td>35 cm tall</td></tr>
+<tr><td>Beam (wooden strip)</td><td>50 cm long</td></tr>
+<tr><td>Two equal bowls, jute string, two hooks</td><td>strings 20 cm</td></tr>
+<tr><td>Identical metal washers</td><td>24</td></tr>
+<tr><td>Half-circle dial: red, yellow, green card</td><td>16 cm wide</td></tr>
+<tr><td>Pointer (card or thin metal), one bolt and nut</td><td>10 cm</td></tr>
+</table>
+<ol>
+<li>Fix the post upright in the middle of the base.</li>
+<li>Drill the beam at the middle of its length, slightly above the middle of its height. This helps it settle level when both sides are equal.</li>
+<li>Bolt the beam to the post loosely so it swings freely.</li>
+<li>Stick the dial to the <b>post</b> (it stays still) and the pointer to the <b>beam</b> (it moves).</li>
+<li>Hang the bowls at equal distances. If the empty beam tilts, add clay under the lighter bowl.</li>
+<li>Fix two wooden blocks under the beam ends so it cannot swing too far.</li>
+<li>Make labels: C.P., S.P., "1 washer = ₹50" and blank cards to write the answer.</li>
+</ol>
+<p>A real beam shows which side is heavier, not exactly how much. Count the washers to find the amount.</p>
+</section>
+
+<section>
+<h2>Challenge cards for visitors</h2>
+<details><summary>C.P. ₹500, S.P. ₹600. Profit or loss?</summary><p>10 and 12 washers. Profit ₹100, which is 100 ÷ 500 × 100 = 20%.</p></details>
+<details><summary>C.P. ₹400, S.P. ₹300.</summary><p>8 and 6 washers. Loss ₹100, which is 25%.</p></details>
+<details><summary>C.P. ₹200. Find the S.P. for 50% profit.</summary><p>Profit = ₹100, so S.P. = ₹300 (6 washers).</p></details>
+<details><summary>S.P. ₹450 after a 10% loss. Find the C.P.</summary><p>450 is 90% of C.P., so C.P. = 450 × 100 ÷ 90 = ₹500.</p></details>
+</section>
+
+<section>
+<h2>2-minute judge script</h2>
+<ol>
+<li>"Our project shows profit and loss using a balance. One washer means ₹50."</li>
+<li>"The left pan is Cost Price, what the shopkeeper pays. I put 12 washers: ₹600."</li>
+<li>"The right pan is Selling Price. I put 9 washers: ₹450."</li>
+<li>"The left side goes down and the pointer shows Loss. Loss = 600 − 450 = ₹150."</li>
+<li>"Loss % = 150 ÷ 600 × 100 = 25%."</li>
+<li>"Now 8 washers cost and 10 washers selling: the right side goes down. Profit ₹100, or 25%."</li>
+<li>"Equal washers keep it level: no profit, no loss. Shopkeepers use this every day."</li>
+</ol>
+<details><summary>Judge: why divide by C.P.?</summary><p>C.P. is the money invested, so profit or loss is compared with it.</p></details>
+<details><summary>Judge: why identical washers?</summary><p>Each must weigh the same so that each can stand for the same ₹50.</p></details>
+</section>
+</main>
+<script>
+(function(){
+var c=12,s=9;
+function $(i){return document.getElementById(i)}
+function box(x,y,w,h,f){return'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="4" fill="'+f+'" stroke="#1D232E"/>'}
+function t(x,y,v,st){return'<text x="'+x+'" y="'+y+'"'+(st?' style="'+st+'"':'')+'>'+v+'</text>'}
+function scale(c,s){
+ var d=s-c,sg=Math.sign(d),a=d?sg*Math.min(14,3+Math.abs(d)):0,n=d?sg*Math.min(70,22+Math.abs(d)*4):0,r=a*Math.PI/180,o=box(70,325,460,30,"#8A5320")+box(285,110,30,215,"#A9692C");
+ function arc(a0,a1,f){function p(g){var q=g*Math.PI/180;return(300+80*Math.sin(q))+" "+(110-80*Math.cos(q))}return'<path d="M300 110L'+p(a0)+'A80 80 0 0 1 '+p(a1)+'Z" fill="'+f+'"/>'}
+ o+=arc(-80,-18,"#E4574C")+arc(-18,18,"#F4CF4B")+arc(18,80,"#63B36C")+t(248,82,"LOSS")+t(300,48,"NEITHER")+t(354,82,"PROFIT");
+ o+='<g transform="rotate('+a+' 300 110)"><rect x="110" y="103" width="380" height="14" rx="4" fill="#B57632" stroke="#5A3510"/></g><path transform="rotate('+n+' 300 110)" d="M295 110L300 52L305 110Z" fill="#333"/><circle cx="300" cy="110" r="8" fill="#999"/>';
+ [[-1,c,"C.P."],[1,s,"S.P."]].forEach(function(p){
+  var x=300+p[0]*180*Math.cos(r),y=110+p[0]*180*Math.sin(r),b=y+140;
+  o+='<path d="M'+(x-60)+' '+b+'L'+x+' '+y+'L'+(x+60)+' '+b+'" fill="none" stroke="#A58A5C" stroke-width="3"/>';
+  for(var i=0;i<p[1];i++)o+='<ellipse cx="'+(x-36+(i%4)*24)+'" cy="'+(b-4-Math.floor(i/4)*8)+'" rx="11" ry="4" fill="#B8BDC4" stroke="#454B54"/>';
+  o+='<path d="M'+(x-68)+' '+b+'H'+(x+68)+'L'+(x+52)+' '+(b+26)+'H'+(x-52)+'Z" fill="#E9C99A" stroke="#8A5320"/>'+t(x,b+18,p[2]+" ₹"+p[1]*50)});
+ return o+t(300,345,d?(d>0?"PROFIT ₹":"LOSS ₹")+Math.abs(d)*50:"NO PROFIT, NO LOSS","fill:#fff;font-size:16px")}
+function show(){
+ $("live").innerHTML=scale(c,s);
+ var C=c*50,S=s*50,d=S-C,k=d>0?"Profit":"Loss",h="C.P. = "+c+" × ₹50 = ₹"+C+"<br>S.P. = "+s+" × ₹50 = ₹"+S+"<br>";
+ if(!d)h+="S.P. = C.P., so no profit and no loss.";
+ else{h+='<span class="'+(d>0?"p":"l")+'">'+k+" = ₹"+Math.abs(d);
+  if(C)h+="<br>"+k+" % = "+Math.abs(d)+" ÷ "+C+" × 100 = "+ +(Math.abs(d)/C*100).toFixed(2)+"%";
+  h+="</span>"}
+ $("out").innerHTML=h}
+document.addEventListener("click",function(e){
+ var x=e.target.dataset;
+ if(x.p){var v=+x.v;if(x.p=="c")c=Math.max(0,Math.min(12,c+v));else s=Math.max(0,Math.min(12,s+v))}
+ else if(x.e){var q=x.e.split(",");c=+q[0];s=+q[1]}else return;
+ show()});
+$("look").innerHTML=box(0,430,800,210,"#fff")+box(100,10,600,390,"#fff")+'<path d="M250 10V400M550 10V400" stroke="#C9962F" stroke-width="4"/>'+t(400,42,"PROFIT AND LOSS BALANCE","font-size:19px")+t(400,66,"HOW IT WORKS")+t(400,88,"S.P. &gt; C.P. = Profit","fill:#1E6B35")+t(400,108,"C.P. &gt; S.P. = Loss","fill:#B7231C")+t(175,50,"C.P. and S.P.")+t(175,85,"C.P. ₹600")+t(175,108,"S.P. ₹450")+t(625,50,"REAL LIFE")+t(625,85,"Shops")+t(625,108,"Business")+t(625,131,"Discounts")
+ +'<g transform="translate(100 130)">'+scale(12,9)+'</g>'
+ +box(20,500,150,90,"#E9C99A")+t(95,530,"Washer tray")+t(95,555,"1 washer = ₹50")
+ +box(190,500,180,90,"#FBF7EF")+t(280,525,"Example 1: LOSS ₹150")+t(280,548,"600 &gt; 450 (25%)")+t(280,575,"Example 2: PROFIT ₹100")
+ +box(400,500,170,90,"#FBF7EF")+t(485,540,"2-MINUTE")+t(485,560,"JUDGE SCRIPT")
+ +box(600,500,180,90,"#FBF7EF")+t(690,538,"TRY IT!")+t(690,562,"Profit or loss?");
+show();
+})();
+</script>
+</body>
+</html>

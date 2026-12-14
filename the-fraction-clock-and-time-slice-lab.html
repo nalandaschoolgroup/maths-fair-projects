@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Fraction Clock and Time-Slice Lab</title>
+<meta name="claude:search" content="An interactive Std 7 maths fair project page on Fractions and Decimals. A working fraction clock where time slices (1/2, 1/3, 1/4, 1/6, 1/12 of an hour) are added to fill one whole hour, a fraction addition board with common denominators, a decimal conversion wheel showing recurring decimals, equivalent fraction strips, a time-slice challenge solver, build guide with wedge angles, and a presentation script. Looks like a wooden classroom fraction clock project guide.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Nunito+Sans:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#F4EFE8;--card:#fff;--ink:#2B2118;--mute:#6A5B4C;--line:#DDD0BF;--soft:#FAF6F0;--wood:#A9712C;--blu:#3B82C4;--red:#D6342A;--grn:#2C7A4B;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Nunito Sans",system-ui,sans-serif;background-image:radial-gradient(var(--line) 1.4px,transparent 1.6px);background-size:26px 26px;background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+main{max-width:1020px;margin:0 auto;padding:20px 16px 60px}
+h1,h2,h3{font-family:Sora,system-ui,sans-serif;line-height:1.2;margin:0 0 .5em}
+h1{font-size:clamp(28px,5vw,46px);max-width:17em}
+h2{font-size:clamp(22px,3.4vw,30px)}
+h3{font-size:18px}
+p{margin:.4em 0 .8em;max-width:68ch}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin-top:22px}
+.lead{color:var(--mute);font-size:19px;max-width:60ch}
+.tag{font-size:14px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.chip{border:1px solid var(--line);background:var(--soft);padding:3px 12px;border-radius:20px;font-size:14px;font-weight:600}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:760px){.grid2,.grid3{grid-template-columns:1fr}}
+.box{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:14px}
+.stage{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:10px}
+svg{width:100%;height:auto;display:block}
+svg text{fill:var(--ink);font:700 12px "Nunito Sans",sans-serif}
+.bar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;align-items:center}
+button{font:700 15px "Nunito Sans",sans-serif;padding:8px 12px;border-radius:8px;border:2px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer;min-height:44px}
+button:disabled{opacity:.4;cursor:not-allowed}
+button.go{background:var(--ink);color:var(--card)}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--blu);outline-offset:2px}
+input[type=number],select{font:inherit;padding:7px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+input[type=number]{width:90px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border:1px solid var(--line);padding:5px 9px;text-align:left}
+th{background:var(--soft)}
+.wrap{overflow-x:auto}
+.res{background:var(--soft);border-left:4px solid var(--wood);padding:10px 14px;border-radius:0 8px 8px 0;margin-top:10px;font-weight:600}
+.big{font:700 28px Sora,sans-serif}
+.ok{color:var(--grn)}.bad{color:var(--red)}
+.ov{text-decoration:overline}
+ol,ul{padding-left:1.2em;margin:.3em 0}li{margin:.35em 0}
+.q{border-left:4px solid var(--wood);padding:4px 12px;margin:10px 0;background:var(--soft);border-radius:0 8px 8px 0}
+.q b{display:block}
+details{margin:8px 0;background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:8px 12px}
+summary{cursor:pointer;font-weight:700}
+.warn{background:#FFF6DD;border:2px solid #C98A1B;border-radius:10px;padding:12px 16px;margin-top:14px;font-weight:600}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="tag">Std 7 · Chapter 2: Fractions and Decimals</p>
+<h1>The Fraction Clock and Time-Slice Lab</h1>
+<p class="lead">One hour is one whole. Cut the clock into slices of 1/2, 1/3, 1/4, 1/6 and 1/12 and every fraction becomes minutes you can see, add and convert to decimals.</p>
+<div class="chips"><span class="chip">Fractions as time</span><span class="chip">Equivalent fractions</span><span class="chip">Adding with common denominators</span><span class="chip">Fractions to decimals</span></div>
+</header>
+
+<section id="look">
+<h2>How your finished table will look</h2>
+<p>A display board at the back and five working models on the table. Drawing is not to scale.</p>
+<div class="stage wrap" style="background:#fff"><svg id="lk" style="min-width:720px" viewBox="0 0 800 560" role="img" aria-label="Drawing of the finished Fraction Clock table"></svg></div>
+<ol>
+<li><b>Display board:</b> title, equivalent fractions, how time tells fractions, and real-world uses.</li>
+<li><b>Fraction clock:</b> a wooden clock face with removable coloured wedges. Visitors fill it to one whole hour.</li>
+<li><b>Time-slice addition board:</b> a rail with coloured blocks that adds fractions, such as 1/3 + 1/4 = 4/12 + 3/12 = 7/12.</li>
+<li><b>Decimal conversion wheel:</b> a dial that shows each fraction as a decimal, with minutes.</li>
+<li><b>Challenge cards and the 2-minute script:</b> cards such as "Make 35 minutes using fractions" and a clipboard with the script.</li>
+</ol>
+<div class="warn">The reference picture you may have seen of this project has some garbled text and wrong sums on its board. Use it only for the layout. Write every number yourself and check it against the tables on this page.</div>
+</section>
+
+<section id="clk">
+<h2>1. The fraction clock</h2>
+<p>Add slices clockwise from 12. The goal is exactly one whole hour. The page does the fraction addition in twelfths, the easiest common denominator.</p>
+<div class="grid2">
+<div class="stage"><svg id="cs" viewBox="0 0 320 320" role="img" aria-label="Clock filled with fraction slices"></svg></div>
+<div>
+ <div class="bar" id="cb"></div>
+ <div class="bar"><button type="button" id="cu">Undo</button><button type="button" id="cc">Clear</button><button type="button" class="go" id="cf">Fill the rest</button></div>
+ <div class="res" id="cr"></div>
+</div>
+</div>
+<div class="wrap" style="margin-top:12px"><table id="ct"></table></div>
+</section>
+
+<section id="add">
+<h2>2. Time-slice addition board</h2>
+<p>Pick two fractions. The board finds the common denominator, adds, and shows the bar.</p>
+<div class="bar"><select id="fa" aria-label="First fraction"></select> + <select id="fb" aria-label="Second fraction"></select></div>
+<div class="stage"><svg id="as" viewBox="0 0 480 70" role="img" aria-label="Bar showing the sum"></svg></div>
+<div class="res" id="ar"></div>
+</section>
+
+<section id="eq">
+<h2>3. Equivalent fractions</h2>
+<p>Choose a fraction. Each strip shows it with a different denominator. They all have the same shaded length, so they are equal.</p>
+<div class="bar"><select id="ef" aria-label="Fraction"></select></div>
+<div class="stage"><svg id="es" viewBox="0 0 480 190" role="img" aria-label="Equivalent fraction strips"></svg></div>
+</section>
+
+<section id="wheel">
+<h2>4. Decimal conversion wheel</h2>
+<p>Choose a fraction. The needle shows its place on the dial. Decimals come from dividing the numerator by the denominator.</p>
+<div class="grid2">
+<div>
+ <div class="bar"><label>Numerator <input type="number" id="wn" min="1" max="12" value="1"></label><label>Denominator <select id="wd"><option>2</option><option selected>3</option><option>4</option><option>5</option><option>6</option><option>8</option><option>10</option><option>12</option></select></label></div>
+ <div class="res" id="wr"></div>
+</div>
+<div class="stage"><svg id="ws" viewBox="0 0 220 220" role="img" aria-label="Dial with needle"></svg></div>
+</div>
+</section>
+
+<section id="chal">
+<h2>5. Time-slice challenge cards</h2>
+<p>Tap a card to check the answer. Then try the solver for any number of minutes.</p>
+<details><summary>Card 1: Can you make 35 minutes using fractions?</summary><p>30 + 5 minutes = 1/2 + 1/12 = 6/12 + 1/12 = <b>7/12</b> = 0.583… of an hour.</p></details>
+<details><summary>Card 2: Make 45 minutes using two slices.</summary><p>30 + 15 = 1/2 + 1/4 = 2/4 + 1/4 = <b>3/4</b> = 0.75.</p></details>
+<details><summary>Card 3: Make 50 minutes using two slices.</summary><p>30 + 20 = 1/2 + 1/3 = 3/6 + 2/6 = <b>5/6</b> = 0.833…</p></details>
+<details><summary>Card 4: Make 25 minutes using two slices.</summary><p>15 + 10 = 1/4 + 1/6 = 3/12 + 2/12 = <b>5/12</b> = 0.416…</p></details>
+<details><summary>Card 5: Which two slices add to 1/2 of an hour?</summary><p>1/3 + 1/6 = 2/6 + 1/6 = 3/6 = <b>1/2</b>. Also 1/4 + 1/4 = 1/2.</p></details>
+<details><summary>Card 6: Fill the clock to one whole hour with exactly four different slices.</summary><p>1/2 + 1/4 + 1/6 + 1/12 = 6/12 + 3/12 + 2/12 + 1/12 = <b>12/12 = 1</b>.</p></details>
+<div class="box" style="margin-top:12px"><h3>Challenge solver</h3>
+<div class="bar"><label>Minutes (5 to 60, in steps of 5) <input type="number" id="sm" min="5" max="60" step="5" value="35"></label></div>
+<div class="res" id="sr"></div></div>
+</section>
+
+<section id="why">
+<h2>6. Why this model matters</h2>
+<div class="grid3">
+<div class="box"><h3>Fractions you can see</h3><p>Students see that 1/2, 2/4, 3/6 and 6/12 cover the same part of the clock.</p></div>
+<div class="box"><h3>Decimals with meaning</h3><p>0.25 is not just a number. It is 15 minutes, a quarter past.</p></div>
+<div class="box"><h3>Real-life fractions</h3><p>Quarter past and half past, recipes (3/4 cup), music (half and quarter notes) and shift timetables all use these fractions.</p></div>
+</div>
+</section>
+
+<section id="build">
+<h2>7. How to build the real models</h2>
+<div class="grid2">
+<div>
+<h3>Materials</h3>
+<ul><li>Plywood, MDF or thick cardboard for a clock face about 40 cm wide</li><li>Coloured foam, acrylic or card for the wedges, plus Velcro or magnets</li><li>A hand and a thin dowel for a stand, plus a base</li><li>A wooden rail and coloured blocks for the addition board</li><li>Two card discs and a split pin for the decimal wheel</li><li>A tray, printed challenge cards, a clipboard and name cards</li></ul>
+<h3>Steps</h3>
+<ol><li>Draw the clock circle and mark 12 hours, then mark every 5 minutes.</li><li>With a protractor, mark wedges using the angles in the table. A fraction of an hour is that fraction of 360°.</li><li>Cut and colour the wedges, one colour per fraction.</li><li>Fix Velcro so that wedges stick to the face in any order.</li><li>Make the addition board with 12 equal units on the rail and blocks of 6, 4, 3, 2 and 1 units.</li><li>Make the wheel: print the fractions around the outer disc and cut a window showing the decimal.</li><li>Print the challenge cards and label each model with a name card.</li></ol>
+</div>
+<div>
+<h3>Cut list</h3>
+<label>Clock diameter <select id="dm"><option>30</option><option selected>40</option><option>50</option></select> cm</label>
+<div class="wrap" style="margin-top:8px"><table id="cl"></table></div>
+<p class="tag" style="margin-top:8px">Area uses π = 3.14. The five slices are fractions of the whole circle, so their areas are the same fractions of πr².</p>
+</div>
+</div>
+</section>
+
+<section id="say">
+<h2>8. What to explain to the judges (2 minutes)</h2>
+<ol>
+<li><b>Question.</b> Can time help us understand fractions and decimals?</li>
+<li><b>Model.</b> One hour is one whole, which is 60 minutes or 1.00.</li>
+<li><b>Demo.</b> Fill the clock with 1/2 + 1/4 + 1/6 + 1/12 and show it adds to one whole.</li>
+<li><b>Maths.</b> Show common denominators: 1/3 + 1/4 = 4/12 + 3/12 = 7/12 = 35 minutes.</li>
+<li><b>Decimals.</b> Turn 1/4 into 0.25, 1/3 into 0.333… and explain recurring decimals.</li>
+<li><b>Real life.</b> Quarter past, recipes, music rhythm and shift schedules.</li>
+</ol>
+<h3>Likely questions</h3>
+<div class="q"><b>Why use twelfths?</b>12 divides evenly by 2, 3, 4 and 6, so all our slices can be written in twelfths.</div>
+<div class="q"><b>Why is 1/3 = 0.333… and not exactly 0.33?</b>Dividing 1 by 3 never ends. The digit 3 repeats forever, so we write a bar over the 3.</div>
+<div class="q"><b>How do you know 1/2 = 3/6?</b>Multiply the top and bottom by 3. The shaded part of the strip is the same length.</div>
+<div class="q"><b>How many minutes is 7/12 of an hour?</b>7 × 5 = 35 minutes.</div>
+<div class="q"><b>Why can you not add the numerators and denominators directly?</b>1/3 + 1/4 is not 2/7. The slices have different sizes, so we must first make them the same size with a common denominator.</div>
+<h3>Display board checklist</h3>
+<ul><li>Title, question and the clock</li><li>Equivalent fractions strips</li><li>Fraction to decimal table with minutes</li><li>Worked addition examples with common denominators</li><li>Real-world uses with drawings</li><li>Challenge cards for visitors and a 2-minute script</li></ul>
+</section>
+</main>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)},R=Math.PI/180;
+function gcd(a,b){return b?gcd(b,a%b):a}
+function lcm(a,b){return a/gcd(a,b)*b}
+function fr(n,d){var g=gcd(n,d);n/=g;d/=g;return d==1?""+n:n+"/"+d}
+function pt(cx,cy,r,m){var a=m/60*360*R;return[cx+r*Math.sin(a),cy-r*Math.cos(a)]}
+function wedge(cx,cy,r,m0,m1,fill){
+ if(m1-m0>=60)return'<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="'+fill+'" stroke="#2B2118" stroke-width="2"/>';
+ var a=pt(cx,cy,r,m0),b=pt(cx,cy,r,m1);
+ return'<path d="M'+cx+' '+cy+' L'+a[0]+' '+a[1]+' A'+r+' '+r+' 0 '+((m1-m0)>30?1:0)+' 1 '+b[0]+' '+b[1]+' Z" fill="'+fill+'" stroke="#2B2118" stroke-width="2"/>'}
+var PC=[[1,2,"#E88FA7"],[1,3,"#3B82C4"],[1,4,"#D6342A"],[1,6,"#E6B422"],[1,12,"#7B4FB5"]];
+
+/* look drawing */
+(function(){
+ var s='',i,pal=["#E88FA7","#3B82C4","#E6B422","#7B4FB5","#D6342A","#2C9A6B","#E8832A"];
+ function tx(x,y,t,z,a,f,w,e){return'<text x="'+x+'" y="'+y+'" text-anchor="'+(a||"middle")+'" style="font-size:'+z+'px;fill:'+(f||"#2B2118")+(w?";font-weight:"+w:"")+(e||"")+'">'+t+'</text>'}
+ function rc(x,y,w,h,f,st,rx){return'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="'+(rx||0)+'" fill="'+f+'"'+(st?' stroke="'+st+'" stroke-width="2"':'')+'/>'}
+ function bd(x,y,n){return'<circle cx="'+x+'" cy="'+y+'" r="11" fill="#D6342A" stroke="#fff" stroke-width="2"/>'+tx(x,y+4,n,12,"middle","#fff")}
+ var HALO=";paint-order:stroke;stroke:#2B2118;stroke-width:2.5px";
+ s+=rc(0,0,800,560,"#EFE7D6")+rc(0,420,800,140,"#FBFBF7")+'<line x1="0" y1="420" x2="800" y2="420" stroke="#D2CFC2" stroke-width="3"/>';
+ /* display board */
+ s+=rc(110,8,580,244,"#1F1F24",null,8);
+ for(i=0;i<26;i++)s+='<circle cx="'+(122+i*22)+'" cy="14" r="8" fill="'+pal[i%7]+'"/><circle cx="'+(122+i*22)+'" cy="246" r="8" fill="'+pal[(i+3)%7]+'"/>';
+ for(i=0;i<9;i++)s+='<circle cx="116" cy="'+(36+i*23)+'" r="8" fill="'+pal[i%7]+'"/><circle cx="684" cy="'+(36+i*23)+'" r="8" fill="'+pal[(i+2)%7]+'"/>';
+ s+=rc(136,26,528,54,"#FFFDF0","#E6B422",4)+tx(400,50,"THE FRACTION CLOCK &amp; TIME-SLICE LAB",21,"middle","#2B2118",700)+'<line x1="240" y1="55" x2="560" y2="55" stroke="#D6342A" stroke-width="2"/>'+tx(400,72,"Chapter 2: Fractions and Decimals · Class VII Mathematics",11);
+ /* left panel */
+ s+=rc(132,90,152,146,"#FFE27A","#C98A1B",4)+rc(136,94,144,138,"#fff")+tx(208,107,"EQUIVALENT FRACTIONS",9.5,"middle","#2B2118",800);
+ [2,4,6,12].forEach(function(D,k){var y=114+k*19;for(var j=0;j<D;j++)s+=rc(146+j*124/D,y,124/D,14,j<D/2?pal[k]:"#fff","#2B2118")});
+ s+=tx(208,200,"1/2 = 2/4 = 3/6 = 6/12",10,"middle","#2B2118",700)+tx(208,214,"Fractions to decimals",9,"middle","#6A5B4C",700)+tx(208,228,"1/4 = 0.25 · 1/3 = 0.333…",9.5);
+ /* centre panel */
+ s+=rc(292,90,216,146,"#fff","#C0392B")+tx(400,106,"HOW TIME TELLS FRACTIONS",11,"middle","#2B2118",800)+tx(400,120,"1 hour = 60 minutes = 1 whole (1.00)",9.5)
+  +wedge(400,160,30,0,30,"#E88FA7")+wedge(400,160,30,30,50,"#3B82C4")+wedge(400,160,30,50,60,"#E6B422")
+  +tx(400,206,"1/2 hour = 30 min = 0.50",9.5)+tx(400,219,"1/3 hour = 20 min = 0.333…",9.5)+tx(400,232,"1/6 hour = 10 min = 0.167",9.5);
+ /* right panel */
+ s+=rc(516,90,152,146,"#FFE27A","#C98A1B",4)+rc(520,94,144,138,"#fff")+tx(592,107,"REAL-WORLD USES",9.5,"middle","#2B2118",800);
+ ["1. Quarter past = 1/4 hour","2. Recipes: 3/4 cup flour","3. Music: half and quarter notes","4. Shift timings: 1/3 day","5. Sports: half-time"].forEach(function(t,k){s+=tx(526,128+k*21,t,9.5,"start")});
+ /* addition board */
+ s+=rc(40,268,210,152,"#E3C28F","#8A5A1F",6)+rc(54,278,182,36,"#F6E7C8","#8A5A1F",3)+tx(145,293,"FRACTION ADDITION BALANCE",9.5,"middle","#2B2118",800)+tx(145,306,"&amp; SLIDER BOARD",9.5,"middle","#2B2118",800)
+  +tx(145,340,"1/3 + 1/4 = 4/12 + 3/12 = 7/12",11.5,"middle","#2B2118",800)+rc(56,358,176,32,"#C9A66B","#8A5A1F",3)+rc(58,362,58,24,"#E8832A","#2B2118")+rc(116,362,43.5,24,"#E6B422","#2B2118")+tx(87,378,"1/3",10,"middle","#fff",800,HALO)+tx(138,378,"1/4",10,"middle","#2B2118",800)
+  +'<polygon points="159,358 153,350 165,350" fill="#D6342A"/>'+tx(145,406,"7 of 12 equal units = 7/12",9)+rc(34,411,222,9,"#8A5A1F");
+ /* fraction clock */
+ var cx=400,cy=338,q,h,a,e;
+ s+='<polygon points="330,420 470,420 452,404 348,404" fill="#C9A66B" stroke="#8A5A1F" stroke-width="2"/><circle cx="400" cy="338" r="84" fill="#E3C28F" stroke="#8A5A1F" stroke-width="4"/><circle cx="400" cy="338" r="72" fill="#FFF8EA" stroke="#8A5A1F"/>'+wedge(cx,cy,68,0,30,"#E88FA7")+wedge(cx,cy,68,30,50,"#3B82C4")+wedge(cx,cy,68,50,60,"#E6B422");
+ for(h=0;h<60;h++){a=pt(cx,cy,72,h);e=pt(cx,cy,h%5?69:64,h);s+='<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+e[0]+'" y2="'+e[1]+'" stroke="#2B2118" stroke-width="1"/>'}
+ for(h=1;h<=12;h++){q=pt(cx,cy,78,h*5);s+=tx(q[0],q[1]+3,h,9,"middle","#2B2118",800)}
+ q=pt(cx,cy,40,15);s+=tx(q[0],q[1],"1/2",12,"middle","#fff",800,HALO)+tx(q[0],q[1]+11,"0.50 = 30 min",8,"middle","#fff",700,HALO);
+ q=pt(cx,cy,44,40);s+=tx(q[0],q[1],"1/3",11,"middle","#fff",800,HALO)+tx(q[0],q[1]+10,"20 min",8,"middle","#fff",700,HALO);
+ q=pt(cx,cy,55,55);s+=tx(q[0],q[1]+3,"1/6",10,"middle","#2B2118",800);
+ a=pt(cx,cy,56,35);e=pt(cx,cy,34,5);s+='<line x1="400" y1="338" x2="'+a[0]+'" y2="'+a[1]+'" stroke="#2B2118" stroke-width="3.5" stroke-linecap="round"/><line x1="400" y1="338" x2="'+e[0]+'" y2="'+e[1]+'" stroke="#2B2118" stroke-width="5" stroke-linecap="round"/><circle cx="400" cy="338" r="5" fill="#D6342A"/>';
+ /* decimal wheel */
+ s+='<polygon points="545,420 655,420 640,408 560,408" fill="#C9A66B" stroke="#8A5A1F" stroke-width="2"/><circle cx="600" cy="352" r="62" fill="#E3C28F" stroke="#8A5A1F" stroke-width="4"/><circle cx="600" cy="352" r="42" fill="#F6E7C8" stroke="#8A5A1F"/>';
+ ["1/2","1/3","1/4","1/6","3/4","2/3"].forEach(function(t,k){q=pt(600,352,52,k*10);s+=tx(q[0],q[1]+3,t,9,"middle","#2B2118",800)});
+ s+='<polygon points="600,284 593,298 607,298" fill="#D6342A"/>'+rc(580,341,40,22,"#fff","#2B2118",3)+tx(600,357,"0.75",13,"middle","#2B2118",800);
+ /* script clipboard */
+ s+=rc(690,296,82,124,"#B98A4E","#6B4719",4)+rc(718,290,26,10,"#9AA3AD","#2B2118",2)+rc(698,308,66,104,"#fff","#C9C3B5")+tx(731,324,"2-MINUTE",8.5,"middle","#2B2118",800)+tx(731,335,"JUDGE SCRIPT",8.5,"middle","#2B2118",800);
+ for(i=0;i<6;i++)s+='<line x1="704" y1="'+(347+i*10)+'" x2="758" y2="'+(347+i*10)+'" stroke="#B9B3A5"/>';
+ /* name cards */
+ [[70,160,"TIME-SLICE ADDITION BOARD"],[330,140,"THE FRACTION CLOCK"],[535,130,"DECIMAL CONVERSION WHEEL"]].forEach(function(c){s+=rc(c[0],426,c[1],20,"#fff","#2B2118",3)+tx(c[0]+c[1]/2,440,c[2],9,"middle","#2B2118",800)});
+ /* try-it tray */
+ s+=rc(40,456,200,72,"#E9D3A7","#8A5A1F",6)+rc(48,462,184,60,"#fff")+wedge(84,506,34,0,15,"#D6342A")+wedge(132,506,34,0,5,"#7B4FB5")+wedge(168,506,34,0,10,"#E6B422")+wedge(198,508,30,0,20,"#3B82C4")
+  +rc(52,532,176,22,"#fff","#2B2118",3)+tx(140,547,"TRY IT! Fill the clock to 1 whole hour",8.5,"middle","#2B2118",800);
+ /* challenge cards */
+ s+=rc(262,456,220,72,"#D8B880","#8A5A1F",4)+rc(272,462,200,56,"#fff","#B8B0A0")+tx(372,476,"TIME-SLICE CHALLENGE CARD",8.5,"middle","#6A5B4C",800)+tx(372,491,"Can you make 35 minutes using fractions?",9.5)+tx(372,509,"1/2 + 1/12 = ?",13,"middle","#2B2118",800)+rc(312,532,120,22,"#fff","#2B2118",3)+tx(372,547,"CHALLENGE CARDS",9,"middle","#2B2118",800);
+ /* worked example */
+ s+=rc(520,456,250,96,"#fff","#2B2118",4)+tx(645,472,"WORKED EXAMPLE",10,"middle","#6A5B4C",800)+tx(645,492,"1/3 + 1/4 = 4/12 + 3/12 = 7/12",11.5,"middle","#2B2118",800)+tx(645,510,"7/12 of an hour = 7 × 5 = 35 minutes",10)+tx(645,526,"7 ÷ 12 = 0.583…",10)+tx(645,542,"Common denominator = LCM(3, 4) = 12",9.5,"middle","#6A5B4C");
+ s+=bd(124,24,"1")+bd(330,274,"2")+bd(48,276,"3")+bd(546,296,"4")+bd(268,462,"5")+bd(694,300,"5");
+ $("lk").innerHTML=s})();
+
+/* clock */
+var seq=[];
+function tw(p){return 12/p[1]*p[0]}
+function clk(){
+ var T=seq.reduce(function(a,p){return a+tw(p)},0),M=T*5,cx=160,cy=160,s='<circle cx="160" cy="160" r="128" fill="#fff" stroke="#8A5A1F" stroke-width="6"/>',m=0;
+ seq.forEach(function(p){var mm=tw(p)*5;s+=wedge(cx,cy,124,m,m+mm,p[2]);var q=pt(cx,cy,78,m+mm/2);s+='<text x="'+q[0]+'" y="'+(q[1]+4)+'" text-anchor="middle" style="fill:#fff;font-size:15px;paint-order:stroke;stroke:#2B2118;stroke-width:3px">'+p[0]+'/'+p[1]+'</text>';m+=mm});
+ for(var h=1;h<=12;h++){var q=pt(cx,cy,142,h*5);s+='<text x="'+q[0]+'" y="'+(q[1]+4)+'" text-anchor="middle">'+h+'</text>'}
+ for(h=0;h<60;h++){var a=pt(cx,cy,124,h),b=pt(cx,cy,h%5?119:113,h);s+='<line x1="'+a[0]+'" y1="'+a[1]+'" x2="'+b[0]+'" y2="'+b[1]+'" stroke="#2B2118" stroke-width="'+(h%5?1:2)+'"/>'}
+ var e=pt(cx,cy,110,M);s+='<line x1="160" y1="160" x2="'+e[0]+'" y2="'+e[1]+'" stroke="#2B2118" stroke-width="5" stroke-linecap="round"/><circle cx="160" cy="160" r="7" fill="#2B2118"/>';
+ $("cs").innerHTML=s;
+ var left=12-T;
+ PC.forEach(function(p,i){$("b"+i).disabled=tw(p)>left});
+ $("cu").disabled=!seq.length;$("cf").disabled=left<=0;
+ if(!seq.length){$("cr").textContent="Add slices to the clock. 1 whole hour = 12 twelfths = 60 minutes.";return}
+ var sum=seq.map(function(p){return p[0]+"/"+p[1]}).join(" + "),tws=seq.map(function(p){return tw(p)+"/12"}).join(" + ");
+ $("cr").innerHTML=sum+"<br>= "+tws+" = "+T+"/12"+(T%12&&gcd(T,12)>1?" = "+fr(T,12):"")+"<br>Decimal: "+(T/12).toFixed(3).replace(/0+$/,"").replace(/\.$/,"")+(T%3&&T%4?"…":"")+" · Time: "+M+" minutes"+(T==12?'<br><span class="ok">Whole hour complete ✓ 12/12 = 1 = 1.00 = 60 minutes</span>':'<br>Still needed: '+left+'/12 = '+fr(left,12)+' ('+left*5+' minutes)')}
+$("cb").innerHTML=PC.map(function(p,i){return'<button type="button" id="b'+i+'" style="border-color:'+p[2]+';border-width:3px">+ '+p[0]+'/'+p[1]+'</button>'}).join("");
+PC.forEach(function(p,i){$("b"+i).onclick=function(){seq.push(p);clk()}});
+$("cu").onclick=function(){seq.pop();clk()};$("cc").onclick=function(){seq=[];clk()};
+$("cf").onclick=function(){var left=12-seq.reduce(function(a,p){return a+tw(p)},0);var order=[0,2,1,3,4];order.forEach(function(i){var p=PC[i];while(tw(p)<=left){seq.push(p);left-=tw(p)}});clk()};
+var ct='<tr><th>Slice</th><th>Minutes</th><th>Twelfths</th><th>Decimal</th></tr>';
+PC.forEach(function(p){ct+='<tr><td>'+p[0]+'/'+p[1]+'</td><td>'+60*p[0]/p[1]+'</td><td>'+tw(p)+'/12</td><td>'+(p[0]/p[1]).toFixed(3)+'</td></tr>'});$("ct").innerHTML=ct;
+
+/* fraction lists */
+var FL=[];[2,3,4,6,12].forEach(function(d){for(var n=1;n<d;n++){var k=fr(n,d);if(FL.indexOf(k)<0)FL.push(k)}});
+FL.sort(function(a,b){var x=a.split("/"),y=b.split("/");return x[0]/x[1]-y[0]/y[1]});
+function opts(id,sel){$(id).innerHTML=FL.map(function(f){return'<option'+(f==sel?" selected":"")+'>'+f+'</option>'}).join("")}
+opts("fa","1/3");opts("fb","1/4");opts("ef","1/2");
+function sp(s){var p=s.split("/");return[+p[0],+p[1]]}
+function add(){
+ var a=sp($("fa").value),b=sp($("fb").value),L=lcm(a[1],b[1]),x=a[0]*L/a[1],y=b[0]*L/b[1],n=x+y,g=gcd(n,L),svg="",i;
+ var W=Math.max(n,L,12),seg=480/W;
+ for(i=0;i<n;i++)svg+='<rect x="'+(i*seg)+'" y="10" width="'+seg+'" height="40" fill="'+(i<x?"#3B82C4":"#E6B422")+'" stroke="#2B2118"/>';
+ for(i=n;i<W;i++)svg+='<rect x="'+i*seg+'" y="10" width="'+seg+'" height="40" fill="#fff" stroke="#2B2118"/>';
+ svg+='<text x="2" y="64" style="font-size:11px">0</text><text x="'+(W*seg-2)+'" y="64" text-anchor="end" style="font-size:11px">1 hour</text>';$("as").innerHTML=svg;
+ var res=fr(n,L),mixed=n>L?Math.floor(n/L)+" and "+fr(n%L,L):"";
+ $("ar").innerHTML=a[0]+"/"+a[1]+" + "+b[0]+"/"+b[1]+"<br>Common denominator = LCM("+a[1]+", "+b[1]+") = "+L+"<br>= "+x+"/"+L+" + "+y+"/"+L+" = "+n+"/"+L+(g>1?" = "+res:"")+(mixed?" = "+mixed:"")+"<br>Decimal ≈ "+(n/L).toFixed(3)+" · Time = "+(n/L*60).toFixed(0)+" minutes"+(n>L?" (more than one hour)":"")}
+$("fa").onchange=add;$("fb").onchange=add;
+function eq(){
+ var f=sp($("ef").value),s="";
+ [2,3,4,6,12].forEach(function(D,i){var k=f[0]*D/f[1],y=8+i*36,ok=k===Math.floor(k);
+  for(var j=0;j<D;j++)s+='<rect x="'+(60+j*420/D)+'" y="'+y+'" width="'+420/D+'" height="28" fill="'+(ok&&j<k?"#3B82C4":"#fff")+'" stroke="#2B2118"/>';
+  s+='<text x="54" y="'+(y+19)+'" text-anchor="end">'+(ok?k+"/"+D:"–")+'</text>'});
+ $("es").innerHTML=s}
+$("ef").onchange=eq;
+
+/* wheel */
+function whl(){
+ var n=Math.max(1,Math.min(12,parseInt($("wn").value,10)||1)),d=+$("wd").value;if(n>d)n=d;
+ var ip=Math.floor(n/d),rem=n%d,dg=[],seen={},st=-1;
+ while(rem&&dg.length<14){if(seen[rem]!==undefined){st=seen[rem];break}seen[rem]=dg.length;rem*=10;dg.push(Math.floor(rem/d));rem%=d}
+ var txt;
+ if(st>=0)txt=ip+"."+dg.slice(0,st).join("")+'<span class="ov">'+dg.slice(st).join("")+'</span>'+"…";else txt=ip+(dg.length?"."+dg.join(""):"");
+ var v=n/d,a=v*360,p=pt(110,110,80,v*60),s='<circle cx="110" cy="110" r="100" fill="#E3C28F" stroke="#8A5A1F" stroke-width="5"/><circle cx="110" cy="110" r="88" fill="#fff"/>';
+ for(var i=0;i<12;i++){var q=pt(110,110,88,i*5),w=pt(110,110,78,i*5);s+='<line x1="'+q[0]+'" y1="'+q[1]+'" x2="'+w[0]+'" y2="'+w[1]+'" stroke="#2B2118" stroke-width="2"/>'}
+ [["0",0],["1/4",15],["1/2",30],["3/4",45]].forEach(function(l){var q=pt(110,110,66,l[1]);s+='<text x="'+q[0]+'" y="'+(q[1]+4)+'" text-anchor="middle">'+l[0]+'</text>'});
+ s+='<line x1="110" y1="110" x2="'+p[0]+'" y2="'+p[1]+'" stroke="#D6342A" stroke-width="5" stroke-linecap="round"/><circle cx="110" cy="110" r="6" fill="#2B2118"/>';
+ $("ws").innerHTML=s;
+ $("wr").innerHTML=n+"/"+d+" = "+n+" ÷ "+d+" = <span class=\"big\">"+txt+"</span><br>Rounded: "+v.toFixed(3)+" · Percent: "+(v*100).toFixed(1)+"%<br>Minutes of an hour: "+(v*60).toFixed(v*60%1?1:0)+"<br>Angle on the dial: "+a.toFixed(0)+"°"+(st>=0?"<br>The digits under the bar repeat forever.":"<br>This decimal ends (terminating).")}
+$("wn").oninput=whl;$("wd").onchange=whl;
+
+/* solver */
+function solve(){
+ var m=parseInt($("sm").value,10);
+ if(!(m>=5&&m<=60&&m%5===0)){$("sr").textContent="Enter 5, 10, 15 … up to 60.";return}
+ var C=[30,20,15,10,5],lab={30:"1/2",20:"1/3",15:"1/4",10:"1/6",5:"1/12"},best=[0],pick=[0],i,k;
+ for(i=1;i<=m;i++){best[i]=1e9;C.forEach(function(c){if(c<=i&&best[i-c]+1<best[i]){best[i]=best[i-c]+1;pick[i]=c}})}
+ var parts=[],r=m;while(r>0){parts.push(pick[r]);r-=pick[r]}
+ var tw2=parts.map(function(c){return c/5+"/12"}).join(" + ");
+ $("sr").innerHTML=m+" minutes with the fewest slices ("+parts.length+"):<br>"+parts.map(function(c){return lab[c]}).join(" + ")+"<br>= "+tw2+" = "+m/5+"/12"+(gcd(m/5,12)>1?" = "+fr(m/5,12):"")+" = "+(m/60).toFixed(3)}
+$("sm").oninput=solve;
+
+/* cut list */
+function cut(){
+ var dm=+$("dm").value,r=dm/2,A=3.14*r*r,t='<tr><th>Slice</th><th>Angle</th><th>Area (cm²)</th></tr>';
+ PC.forEach(function(p){t+='<tr><td>'+p[0]+'/'+p[1]+'</td><td>'+(360*p[0]/p[1])+'°</td><td>'+(A*p[0]/p[1]).toFixed(0)+'</td></tr>'});
+ t+='<tr><th>Whole</th><th>360°</th><th>'+A.toFixed(0)+'</th></tr>';$("cl").innerHTML=t}
+$("dm").onchange=cut;
+clk();add();eq();whl();solve();cut();
+})();
+</script>
+</body>
+</html>

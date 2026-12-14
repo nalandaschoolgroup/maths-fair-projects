@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Fraction Flute: Mathematics of Music</title>
+<meta name="claude:search" content="An interactive Std 7 maths fair project page on Fractions and Decimals. A playable virtual pan flute whose pipe lengths are fractions (1, 8/9, 4/5, 3/4, 2/3, 3/5, 8/15, 1/2) with decimal lengths, frequencies, a rhythm bar builder that adds note fractions to make 1, a tune player, build guide with cut list, presentation script and judge questions. Looks like a music-staff paper science project guide.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=Nunito+Sans:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#EEF0F7;--card:#fff;--ink:#1C2250;--mute:#505A86;--line:#CDD2E6;--soft:#F5F6FB;--ind:#3B4BA8;--bam:#D3AB55;--bamd:#7A5A12;--red:#C2412F;--grn:#1F7A6B;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Nunito Sans",system-ui,sans-serif;background-image:repeating-linear-gradient(transparent 0 23px,var(--line) 23px 24px);background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+main{max-width:1020px;margin:0 auto;padding:20px 16px 60px}
+h1,h2,h3{font-family:Sora,system-ui,sans-serif;line-height:1.2;margin:0 0 .5em}
+h1{font-size:clamp(28px,5vw,46px);max-width:17em}
+h2{font-size:clamp(22px,3.4vw,30px)}
+h3{font-size:18px}
+p{margin:.4em 0 .8em;max-width:68ch}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;margin-top:22px}
+.lead{color:var(--mute);font-size:19px;max-width:60ch}
+.tag{font-size:14px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+.chip{border:1px solid var(--line);background:var(--soft);padding:3px 12px;border-radius:20px;font-size:14px;font-weight:600}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:760px){.grid2,.grid3{grid-template-columns:1fr}}
+.box{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:14px}
+.stage{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:10px}
+svg{width:100%;height:auto;display:block;user-select:none}
+svg text{fill:var(--ink);font:600 11px "Nunito Sans",sans-serif}
+.bar{display:flex;flex-wrap:wrap;gap:10px;margin:12px 0;align-items:center}
+button{font:700 15px "Nunito Sans",sans-serif;padding:10px 16px;border-radius:8px;border:2px solid var(--ink);background:var(--card);color:var(--ink);cursor:pointer;min-height:44px}
+button.go{background:var(--ink);color:var(--card)}
+button:focus-visible,input:focus-visible{outline:3px solid var(--ind);outline-offset:2px}
+input[type=range]{width:100%;max-width:340px}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border:1px solid var(--line);padding:6px 9px;text-align:left}
+th{background:var(--soft)}
+.wrap{overflow-x:auto}
+.st{font-weight:700}.ok{color:var(--grn)}.bad{color:var(--red)}
+.big{font:700 24px Sora,sans-serif}
+.meter{height:16px;border:2px solid var(--ink);border-radius:8px;overflow:hidden;background:var(--soft);max-width:420px}
+.meter i{display:block;height:100%;background:var(--ind);width:0;transition:width .2s}
+.note{display:inline-block;background:var(--bam);color:#2A1D00;border-radius:6px;padding:2px 10px;margin:2px;font-weight:700}
+.pipe{cursor:pointer}
+ol,ul{padding-left:1.2em;margin:.3em 0}li{margin:.35em 0}
+.q{border-left:4px solid var(--ind);padding:4px 12px;margin:10px 0;background:var(--soft);border-radius:0 8px 8px 0}
+.q b{display:block}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="tag">Std 7 · Chapter 2: Fractions and Decimals</p>
+<h1>The Fraction Flute: Mathematics of Music</h1>
+<p class="lead">Every pipe in this flute is a fraction of the longest pipe. Shorter pipe, higher note. Cut the lengths with fractions and decimals, and the instrument plays in tune.</p>
+<div class="chips"><span class="chip">Playable instrument</span><span class="chip">Fractions to decimals</span><span class="chip">Adding fractions in rhythm</span><span class="chip">Real measurements</span></div>
+</header>
+<section id="look"><h2>How your finished flute will look</h2><p>Eight pipes of the same width, taped side by side with the tops level. Each pipe is a fraction of the longest one (30 cm here). Drawing is not to scale.</p><div class="stage" style="background:#fff"><svg id="lk" viewBox="0 0 640 345" role="img" aria-label="Drawing of the finished model"><style>#lk text{font:700 13px "Nunito Sans",sans-serif;fill:#1B2430}</style><rect x="40" y="90" width="544" height="12" fill="#C9CED8" rx="0"/><rect x="40" y="135" width="544" height="12" fill="#C9CED8" rx="0"/><rect x="50" y="50" width="46" height="200.0" fill="#D3AB55" stroke="#7A5A12" stroke-width="2" rx="6"/><ellipse cx="73" cy="50" rx="17" ry="5" fill="#7A5A12"/><rect x="54" y="236.0" width="38" height="12" fill="#5B3A22" rx="4"/><text x="73" y="270" text-anchor="middle">1</text><text x="73" y="286" text-anchor="middle">1.000</text><text x="73" y="302" text-anchor="middle">30.0 cm</text><rect x="118" y="50" width="46" height="177.77777777777777" fill="#D3AB55" stroke="#7A5A12" stroke-width="2" rx="6"/><ellipse cx="141" cy="50" rx="17" ry="5" fill="#7A5A12"/><rect x="122" y="213.77777777777777" width="38" height="12" fill="#5B3A22" rx="4"/><text x="141" y="270" text-anchor="middle">8/9</text><text x="141" y="286" text-anchor="middle">0.889</text><text x="141" y="302" text-anchor="middle">26.7 cm</text><rect x="186" y="50" width="46" height="160.0" fill="#D3AB55" stroke="#7A5A12" stroke-width="2" rx="6"/><ellipse cx="209" cy="50" rx="17" ry="5" fill="#7A5A12"/><rect x="190" y="196.0" width="38" height="12" fill="#5B3A22" rx="4"/><text x="209" y="270" text-anchor="middle">4/5</text><text x="209" y="286" text-anchor="middle">0.800</text><text x="209" y="302" text-anchor="middle">24.0 cm</text><rect x="254" y="50" width="46" height="150.0" fill="#D3AB55" stroke="#7A5A12" stroke-width="2" rx="6"/><ellipse cx="277" cy="50" rx="17" ry="5" fill="#7A5A12"/><rect x="258" y="186.0" width="38" height="12" fill="#5B3A22" rx="4"/><text x="277" y="270" text-anchor="middle">3/4</text><text x="277" y="286" text-anchor="middle">0.750</text><text x="277" y="302" text-anchor="middle">22.5 cm</text><rect x="322" y="50" width="46" height="133.33333333333334" fill="#D3AB55" stroke="#7A5A12" stroke-width="2" rx="6"/><ellipse cx="345" cy="50" rx="17" ry="5" fill="#7A5A12"/><rect x="326" y="169.33333333333334" width="38" height="12" fill="#5B3A22" rx="4"/><text x="345" y="270" text-anchor="middle">2/3</text><text x="345" y="286" text-anchor="middle">0.667</text><text x="345" y="302" text-anchor="middle">20.0 cm</text><rect x="390" y="50" width="46" height="120.0" fill="#D3AB55" stroke="#7A5A12" stroke-width="2" rx="6"/><ellipse cx="413" cy="50" rx="17" ry="5" fill="#7A5A12"/><rect x="394" y="156.0" width="38" height="12" fill="#5B3A22" rx="4"/><text x="413" y="270" text-anchor="middle">3/5</text><text x="413" y="286" text-anchor="middle">0.600</text><text x="413" y="302" text-anchor="middle">18.0 cm</text><rect x="458" y="50" width="46" height="106.66666666666667" fill="#D3AB55" stroke="#7A5A12" stroke-width="2" rx="6"/><ellipse cx="481" cy="50" rx="17" ry="5" fill="#7A5A12"/><rect x="462" y="142.66666666666669" width="38" height="12" fill="#5B3A22" rx="4"/><text x="481" y="270" text-anchor="middle">8/15</text><text x="481" y="286" text-anchor="middle">0.533</text><text x="481" y="302" text-anchor="middle">16.0 cm</text><rect x="526" y="50" width="46" height="100.0" fill="#D3AB55" stroke="#7A5A12" stroke-width="2" rx="6"/><ellipse cx="549" cy="50" rx="17" ry="5" fill="#7A5A12"/><rect x="530" y="136.0" width="38" height="12" fill="#5B3A22" rx="4"/><text x="549" y="270" text-anchor="middle">1/2</text><text x="549" y="286" text-anchor="middle">0.500</text><text x="549" y="302" text-anchor="middle">15.0 cm</text><text x="320" y="22" text-anchor="middle">Open tops are level. Blow across the top of each pipe.</text><text x="320" y="330" text-anchor="middle">Brown plug = clay seal (closed end) · grey bands = tape holding the pipes</text></svg></div><ol><li>Cut pipes from PVC, bamboo or thick straws to the lengths in the cut list.</li><li>Seal the bottom of every pipe with clay. The top stays open.</li><li>Tape the pipes in order, longest to shortest, with the open tops in a straight line.</li><li>Blow across each top and check the pitch with a tuner app. Trim 1 to 2 mm if a pipe sounds flat.</li></ol></section>
+
+<section id="play">
+<h2>1. Play the flute</h2>
+<p>Tap a pipe, or press the keys <b>1 to 8</b>. Each pipe shows its length as a fraction, a decimal and in centimetres. Change the longest pipe and every other pipe recalculates.</p>
+<div class="stage"><svg id="pipes" viewBox="0 0 480 240" role="img" aria-label="Pan flute with eight pipes"></svg></div>
+<div class="bar">
+ <label>Longest pipe: <b id="fl">30</b> cm <br><input type="range" id="full" min="16" max="40" value="30"></label>
+ <button type="button" class="go" id="scale">Play the scale</button>
+</div>
+<p class="tag">The pipes are closed at the bottom end, like a pan flute, so the pitch is about 343 ÷ (4 × length in metres) Hz. Real pipes sound a little flat, so trim 1 to 2 mm at a time to tune.</p>
+</section>
+
+<section id="tab">
+<h2>2. The fraction and decimal table</h2>
+<p>Pitch ratio is the fraction turned upside down. Pipe 8 is exactly half the length of pipe 1, so it sounds exactly one octave higher (double the frequency). Check the last column: length × frequency stays the same, which proves that pitch and length are inversely related.</p>
+<div class="wrap"><table id="tb"></table></div>
+<div class="grid2" style="margin-top:14px">
+ <div class="box"><h3>Worked example</h3><p id="ex">–</p></div>
+ <div class="box"><h3>Fraction to decimal, by hand</h3><p>3/4 = 3 ÷ 4 = 0.75. 8/9 = 8 ÷ 9 = 0.888… (a recurring decimal, so round to 0.889). 8/15 = 0.533…. Rounding is why we measure to the nearest millimetre.</p></div>
+</div>
+</section>
+
+<section id="rhy">
+<h2>3. Rhythm lab: fractions that add up to 1</h2>
+<p>A bar of music lasts 1 whole note. Add note lengths until the bar is exactly full. It is fraction addition with a real sound.</p>
+<div class="bar">
+ <button type="button" data-n="8">½ note</button><button type="button" data-n="4">¼ note</button><button type="button" data-n="2">⅛ note</button><button type="button" data-n="1">1/16 note</button>
+ <button type="button" id="undo">Undo</button><button type="button" id="clr">Clear</button><button type="button" class="go" id="pb">Play bar</button>
+</div>
+<div class="meter"><i id="mt"></i></div>
+<p id="rl" style="margin-top:10px">Add notes to fill the bar.</p>
+<p id="rs" class="st"></p>
+<h3 style="margin-top:18px">A tune written in fractions</h3>
+<p>The first half of a famous nursery tune. Each bar adds up to 1.</p>
+<div id="song"></div>
+<div class="bar"><button type="button" class="go" id="ps">Play the tune</button></div>
+</section>
+
+<section id="why">
+<h2>4. Why this model matters</h2>
+<div class="grid3">
+<div class="box"><h3>Fractions you can hear</h3><p>Students do not just read 1/2 or 3/4. They hear the difference between a half-length and a three-quarter-length pipe.</p></div>
+<div class="box"><h3>Decimals you can use</h3><p>A ruler shows millimetres, not fractions. Converting 8/9 of 30 cm into 26.7 cm is exactly why decimals exist.</p></div>
+<div class="box"><h3>Maths in culture</h3><p>Sa Re Ga Ma Pa Dha Ni Sa follows these simple ratios. Pythagoras studied the same idea with strings more than 2,500 years ago.</p></div>
+</div>
+</section>
+
+<section id="build">
+<h2>5. How to build the real flute</h2>
+<div class="grid2">
+<div>
+<h3>Materials</h3>
+<ul><li>8 PVC or bamboo pipes or thick straws of equal width (the width must be the same for all)</li><li>Modelling clay or cork to close one end of each pipe</li><li>Ruler, marker, pipe cutter or fine saw, sandpaper</li><li>Cardboard or wood strip and strong tape or glue to join the pipes</li><li>A free tuner app on a phone to check the pitch</li><li>Option: a one-string instrument (a monochord) using the same fractions on a stretched string</li></ul>
+<h3>Steps</h3>
+<ol><li>Choose the longest pipe length and write the cut list below.</li><li>Mark each pipe length with a ruler and cut it.</li><li>Sand the open ends so they are smooth.</li><li>Seal the bottom of each pipe with clay.</li><li>Line the pipes up with the open tops level. Tape or glue them to the base in order of length.</li><li>Blow across the top. Check each note with the tuner app and trim the pipe a little if it sounds flat.</li><li>Record the final length of each pipe in your notebook.</li></ol>
+</div>
+<div>
+<h3>Cut list (updates with the slider above)</h3>
+<div class="wrap"><table id="cut"></table></div>
+<p class="tag" style="margin-top:10px">Safety: an adult should handle the saw. Keep each pipe clean and do not share the mouth end.</p>
+</div>
+</div>
+</section>
+
+<section id="say">
+<h2>6. What to explain to the judges (2 minutes)</h2>
+<ol>
+<li><b>Question.</b> Is there a pattern between the length of a pipe and its note?</li>
+<li><b>Method.</b> Take the longest pipe as 1 and cut the others as fractions of it.</li>
+<li><b>Demo.</b> Play the pipes from longest to shortest and let the judges hear the pitch rise.</li>
+<li><b>Maths.</b> Show fractions, decimals and the cm lengths. Show that pipe 8 is half the length and one octave higher.</li>
+<li><b>Rhythm.</b> Fill a bar with 1/2 + 1/4 + 1/8 + 1/8 = 1 and play it.</li>
+<li><b>Real life.</b> Flutes, guitars (frets are placed by fractions of the string), organ pipes and tuning of instruments.</li>
+</ol>
+<h3>Likely questions</h3>
+<div class="q"><b>Why does a shorter pipe sound higher?</b>Less air vibrates in it, and it vibrates faster. Length times frequency stays constant.</div>
+<div class="q"><b>Why is the last pipe exactly 1/2?</b>Half the length doubles the frequency, which is one octave higher.</div>
+<div class="q"><b>Why do you need decimals?</b>A ruler measures in cm and mm. We convert 8/9 or 3/5 to decimals to cut accurately.</div>
+<div class="q"><b>Why is 1/2 + 1/4 + 1/8 + 1/8 a full bar?</b>Convert to eighths: 4/8 + 2/8 + 1/8 + 1/8 = 8/8 = 1.</div>
+<div class="q"><b>Why did your real pipe sound flat?</b>The air vibrates slightly beyond the open end, so the pipe acts a little longer than it is. Trimming it fixes this.</div>
+<h3>Display board checklist</h3>
+<ul><li>Title, question and the flute itself</li><li>Table of fractions, decimals, cm and measured frequencies from the tuner</li><li>Rhythm bar chart with fraction sums</li><li>One monochord or string demo (optional)</li><li>Conclusion: pitch goes up as length goes down, in exact fractions</li></ul>
+</section>
+</main>
+
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var NM=[["Sa","C"],["Re","D"],["Ga","E"],["Ma","F"],["Pa","G"],["Dha","A"],["Ni","B"],["Sa′","C′"]];
+var FR=[[1,1],[8,9],[4,5],[3,4],[2,3],[3,5],[8,15],[1,2]];
+var full=30,act=-1,ac=null;
+function gcd(a,b){return b?gcd(b,a%b):a}
+function fs(n,d){var g=gcd(n,d);n/=g;d/=g;return d==1?""+n:n+"/"+d}
+function len(i){return full*FR[i][0]/FR[i][1]}
+function freq(i){return 343/(4*len(i)/100)}
+function pipes(){
+ var s="",i;
+ for(i=0;i<8;i++){var x=14+i*57,h=165*FR[i][0]/FR[i][1],on=act===i;
+  s+='<g class="pipe"><rect data-i="'+i+'" x="'+x+'" y="10" width="46" height="'+h+'" rx="6" style="fill:'+(on?"var(--ind)":"var(--bam)")+';stroke:var(--bamd);stroke-width:3"/><ellipse cx="'+(x+23)+'" cy="12" rx="17" ry="4" style="fill:'+(on?"#1C2250":"var(--bamd)")+';pointer-events:none"/><text x="'+(x+23)+'" y="'+(h+4)+'" text-anchor="middle" style="fill:'+(on?"#fff":"var(--ink)")+';pointer-events:none">'+(i+1)+'</text></g>';
+  s+='<text x="'+(x+23)+'" y="198" text-anchor="middle">'+fs(FR[i][0],FR[i][1])+'</text><text x="'+(x+23)+'" y="212" text-anchor="middle">'+(FR[i][0]/FR[i][1]).toFixed(3)+'</text><text x="'+(x+23)+'" y="226" text-anchor="middle">'+len(i).toFixed(1)+' cm</text>'}
+ $("pipes").innerHTML=s}
+function table(){
+ var t='<tr><th>Pipe</th><th>Note</th><th>Length fraction</th><th>Decimal</th><th>Length (cm)</th><th>Pitch ratio</th><th>Frequency (Hz)</th><th>Length × frequency</th></tr>',c='<tr><th>Pipe</th><th>Fraction</th><th>Cut at (cm)</th><th>Cut at (mm)</th></tr>',i;
+ for(i=0;i<8;i++){var f=FR[i];
+  t+='<tr><td>'+(i+1)+'</td><td>'+NM[i][0]+' ('+NM[i][1]+')</td><td>'+fs(f[0],f[1])+'</td><td>'+(f[0]/f[1]).toFixed(3)+'</td><td>'+len(i).toFixed(1)+'</td><td>'+fs(f[1],f[0])+' × Sa</td><td>'+freq(i).toFixed(0)+'</td><td>'+(len(i)*freq(i)).toFixed(0)+'</td></tr>';
+  c+='<tr><td>'+(i+1)+'</td><td>'+fs(f[0],f[1])+' × '+full+'</td><td>'+len(i).toFixed(1)+'</td><td>'+Math.round(len(i)*10)+'</td></tr>'}
+ $("tb").innerHTML=t;$("cut").innerHTML=c;
+ $("ex").innerHTML="Pipe 4 is 3/4 of the longest pipe. 3/4 = 0.75, so its length is 0.75 × "+full+" = <b>"+(full*.75).toFixed(1)+" cm</b>. Its pitch ratio is 4/3, so the note is "+freq(3).toFixed(0)+" Hz against "+freq(0).toFixed(0)+" Hz for pipe 1."}
+function tone(f,t0,d){
+ ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+ var t=ac.currentTime+t0,g=ac.createGain(),o=ac.createOscillator(),o2=ac.createOscillator(),g2=ac.createGain();
+ o.frequency.value=f;o2.frequency.value=2*f;g2.gain.value=.15;
+ g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.3,t+.04);g.gain.linearRampToValueAtTime(0,t+d);
+ o.connect(g);o2.connect(g2);g2.connect(g);g.connect(ac.destination);
+ o.start(t);o2.start(t);o.stop(t+d+.05);o2.stop(t+d+.05)}
+function flash(i,ms){act=i;pipes();setTimeout(function(){if(act===i){act=-1;pipes()}},ms)}
+function play(i){tone(freq(i),0,1);flash(i,500)}
+function seq(list,whole){var t=0;list.forEach(function(n){var d=n[1]*whole;tone(freq(n[0]),t,d*.95);setTimeout(flash,t*1000,n[0],d*900);t+=d})}
+$("pipes").addEventListener("pointerdown",function(e){var i=e.target.getAttribute("data-i");if(i!==null)play(+i)});
+document.addEventListener("keydown",function(e){if(e.target.tagName==="INPUT")return;var k=parseInt(e.key,10);if(k>=1&&k<=8)play(k-1)});
+$("scale").onclick=function(){seq([[0,.25],[1,.25],[2,.25],[3,.25],[4,.25],[5,.25],[6,.25],[7,.5]],1.6)};
+$("full").oninput=function(){full=+this.value;$("fl").textContent=full;pipes();table()};
+
+var rh=[];
+function rhy(){
+ var sum=rh.reduce(function(a,b){return a+b},0);
+ $("mt").style.width=sum/16*100+"%";
+ $("rl").innerHTML=rh.length?rh.map(function(n){return '<span class="note">'+fs(n,16)+'</span>'}).join(""):"Add notes to fill the bar.";
+ var parts=rh.map(function(n){return fs(n,16)}).join(" + ");
+ $("rs").innerHTML=rh.length?parts+" = "+fs(sum,16)+" ("+(sum/16).toFixed(4).replace(/0+$/,"").replace(/\.$/,"")+")"+(sum==16?' <span class="ok">Bar complete ✓</span>':' <span class="bad">Needs '+fs(16-sum,16)+' more</span>'):""}
+var msgBad=0;
+document.querySelectorAll("[data-n]").forEach(function(b){b.onclick=function(){var n=+b.getAttribute("data-n"),sum=rh.reduce(function(a,c){return a+c},0);if(sum+n<=16){rh.push(n);rhy()}else{$("rs").innerHTML='<span class="bad">That note is too long. Only '+fs(16-sum,16)+' is left in this bar.</span>'}}});
+$("undo").onclick=function(){rh.pop();rhy()};$("clr").onclick=function(){rh=[];rhy()};
+$("pb").onclick=function(){if(rh.length)seq(rh.map(function(n,k){return[k%8,n/16]}),2)};
+var SONG=[[[0,1,4],[0,1,4],[4,1,4],[4,1,4]],[[5,1,4],[5,1,4],[4,1,2]],[[3,1,4],[3,1,4],[2,1,4],[2,1,4]],[[1,1,4],[1,1,4],[0,1,2]]];
+var flat=[],h="";
+SONG.forEach(function(bar,b){var s=0,p=[];bar.forEach(function(n){var f=n[1]/n[2];s+=f;p.push(NM[n[0]][0]+" "+fs(n[1],n[2]));flat.push([n[0],f])});h+='<p><b>Bar '+(b+1)+':</b> '+p.join(" + ")+' = '+(s==1?"1":s)+'</p>'});
+$("song").innerHTML=h;
+$("ps").onclick=function(){seq(flat,2)};
+pipes();table();rhy();
+})();
+</script>
+</body>
+</html>

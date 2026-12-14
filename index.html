@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Maths Projects</title>
+<meta name="claude:search" content="A simple landing page titled Maths Projects with an animated unit circle that draws a sine wave and floating maths symbols drifting upward. Credit line: designed and developed by Harsh Patel. Looks like a clean, bright, minimal animated page.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Nunito+Sans:wght@400;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#F6F4EE;--ink:#1C2230;--mute:#566074;--ind:#3D4FD1;--sun:#E6A817;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{scroll-padding-top:env(safe-area-inset-top,0px);height:100%}
+*{box-sizing:border-box}
+body{margin:0;min-height:100%;display:flex;flex-direction:column;background:var(--bg);color:var(--ink);font:17px/1.6 "Nunito Sans",system-ui,sans-serif;background-image:linear-gradient(rgba(28,34,48,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(28,34,48,.05) 1px,transparent 1px);background-size:36px 36px;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+#fl{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+#fl span{position:absolute;bottom:-12%;font:800 var(--s) Sora,sans-serif;color:var(--k);opacity:0;animation:fl var(--d) linear var(--w) infinite}
+@keyframes fl{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:.22}90%{opacity:.22}100%{transform:translateY(-118vh) rotate(var(--r));opacity:0}}
+main{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:32px 16px 8px}
+h1{font:800 clamp(44px,10vw,104px)/1.02 Sora,sans-serif;margin:0;letter-spacing:-.02em}
+h1 em{font-style:normal;color:var(--ind);position:relative}
+h1 em::after{content:"";position:absolute;left:0;right:0;bottom:-.04em;height:.09em;border-radius:6px;background:var(--sun);transform-origin:left;animation:ul 1.2s .3s cubic-bezier(.2,.8,.2,1) both}
+@keyframes ul{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.tag{margin:18px 0 0;font-size:clamp(17px,2.6vw,23px);color:var(--mute);animation:up .8s .5s both}
+@keyframes up{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+#cv{display:block;width:100%;max-width:1100px;height:clamp(200px,34vh,320px);margin-top:28px}
+footer{position:relative;z-index:1;text-align:center;padding:18px 16px 26px;font-size:16px;color:var(--mute)}
+footer a{color:var(--ind);font-weight:700;text-decoration:none;border-bottom:2px solid var(--sun)}
+footer a:hover{background:rgba(230,168,23,.2)}
+a:focus-visible{outline:3px solid var(--ind);outline-offset:3px;border-radius:3px}
+@media(prefers-reduced-motion:reduce){#fl span,h1 em::after,.tag{animation:none}#fl span{opacity:.15;bottom:auto;top:var(--t)}}
+</style>
+</head>
+<body>
+<div id="fl" aria-hidden="true"></div>
+<main>
+<h1>Maths <em>Projects</em></h1>
+<p class="tag">Where numbers come alive.</p>
+<canvas id="cv" role="img" aria-label="A point circling a unit circle draws a moving sine wave"></canvas>
+</main>
+<footer>Designed and developed by <a href="https://harsh-softwaredev.vercel.app/" target="_blank" rel="noopener noreferrer">Harsh Patel</a></footer>
+<script>
+(function(){
+var rm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+var sy=["+","−","×","÷","=","π","√","∑","∠","%","∞","θ","½","²","△","∫"],cl=["#3D4FD1","#E6A817","#2C7A4B","#C4442F","#6A3FB5","#2A78A6"],fl=document.getElementById("fl");
+for(var i=0;i<22;i++){var e=document.createElement("span");e.textContent=sy[i%sy.length];
+ e.style.cssText="left:"+(Math.random()*94+1).toFixed(1)+"%;--s:"+(28+Math.random()*44).toFixed(0)+"px;--k:"+cl[i%cl.length]+";--d:"+(16+Math.random()*16).toFixed(1)+"s;--w:-"+(Math.random()*30).toFixed(1)+"s;--r:"+(Math.random()*120-60).toFixed(0)+"deg;--t:"+(Math.random()*90+2).toFixed(0)+"%";
+ fl.appendChild(e)}
+var cv=document.getElementById("cv"),ctx=cv.getContext("2d"),W,H,t=0,hist=[],last=0,acc=0,D=window.devicePixelRatio||1;
+function size(){var r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=Math.round(W*D);cv.height=Math.round(H*D);ctx.setTransform(D,0,0,D,0,0)}
+function geo(){var R=Math.max(40,Math.min(H*.36,W*.17,104));return{R:R,cx:R+26,cy:H/2,x0:R*2+96,st:2.4}}
+function ln(a,b,c,d){ctx.beginPath();ctx.moveTo(a,b);ctx.lineTo(c,d);ctx.stroke()}
+function draw(){
+ var g=geo(),R=g.R,cx=g.cx,cy=g.cy,x0=g.x0,px=cx+R*Math.cos(t),py=cy-R*Math.sin(t);
+ ctx.clearRect(0,0,W,H);ctx.lineCap="round";ctx.lineWidth=1.5;ctx.strokeStyle="rgba(28,34,48,.2)";
+ ln(cx-R-16,cy,W-6,cy);ln(cx,cy-R-16,cx,cy+R+16);
+ ctx.strokeStyle="#1C2230";ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(cx,cy,R,0,6.2832);ctx.stroke();
+ ctx.strokeStyle="rgba(61,79,209,.35)";ctx.lineWidth=2;ln(px,py,px,cy);
+ ctx.setLineDash([5,6]);ctx.strokeStyle="rgba(28,34,48,.4)";ln(px,py,x0,py);ctx.setLineDash([]);
+ ctx.strokeStyle="#E6A817";ctx.lineWidth=4;ln(cx,cy,px,py);
+ ctx.strokeStyle="#3D4FD1";ctx.lineWidth=3.5;ctx.lineJoin="round";ctx.beginPath();
+ for(var i=0;i<hist.length;i++){var x=x0+i*g.st;if(x>W-6)break;i?ctx.lineTo(x,hist[i]):ctx.moveTo(x,hist[i])}ctx.stroke();
+ ctx.fillStyle="#1C2230";ctx.beginPath();ctx.arc(px,py,7,0,6.2832);ctx.fill();
+ ctx.fillStyle="#3D4FD1";ctx.beginPath();ctx.arc(x0,py,6,0,6.2832);ctx.fill()}
+function stepOnce(){t+=.03;var g=geo();hist.unshift(g.cy-g.R*Math.sin(t));var m=Math.ceil((W-g.x0)/g.st)+2;if(hist.length>m)hist.length=m}
+function loop(ts){var dt=Math.min(.1,(ts-last)/1000||0);last=ts;acc+=dt;while(acc>=1/60){acc-=1/60;stepOnce()}draw();requestAnimationFrame(loop)}
+function init(){size();hist=[];if(rm){for(var i=0;i<400;i++)stepOnce();draw()}}
+init();
+addEventListener("resize",function(){size();hist=[];if(rm){for(var i=0;i<400;i++)stepOnce();draw()}});
+if(!rm)requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
